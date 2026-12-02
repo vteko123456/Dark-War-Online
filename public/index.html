@@ -210,7 +210,7 @@ canvas.portrait.big{width:140px;height:170px;display:block;margin:0 auto}
 <body>
 <canvas id="game"></canvas><div id="safeprobe"></div>
 <div id="ui"></div>
-<meta name="dw-build" content="Update 21 · 2026-12-01"><script>var DW = (globalThis.DW = globalThis.DW || {}); DW.BUILD = { name: "Update 21", date: "2026-12-01", rollback: true };</script>
+<meta name="dw-build" content="Update 22 · 2026-12-01"><script>var DW = (globalThis.DW = globalThis.DW || {}); DW.BUILD = { name: "Update 22", date: "2026-12-01", rollback: true };</script>
 <script>/* src/core/config.js */
 // DARK WAR — global tunables. Everything balance-related lives here or in character data.
 // Units: pixels (world space) and frames (60 per second). Y is height above the ground (up = positive).
@@ -13788,11 +13788,51 @@ DW.onlineProbe = async function () {
   } catch (e) { return { ok: false, why: 'noserver', base }; }
 };
 // Update 19 — JOIN BY CODE. A room has a short ROOM CODE (4 digits) that the creator shares; the friend types it in.
-DW.ONLINE_CODE_RE = /^\d{4,5}$/;
-DW.onlineCleanCode = (v) => String(v || '').replace(/\D/g, '').slice(0, 5);
-DW.onlineCodeStatus = async function (code) {   // open / full / gone / expired / invalid / unreachable
-  try { const r = await fetch(DW.onlineBase() + '/api/room?code=' + encodeURIComponent(code), { cache: 'no-store' }); return (await r.json()).status; }
+// Dec 1: codes are ALWAYS exactly 4 digits and always handled as a STRING, so "0042" stays "0042" (never the number 42).
+DW.ONLINE_CODE_RE = /^\d{4}$/;
+DW.onlineCleanCode = (v) => String(v == null ? '' : v).replace(/\D/g, '').slice(0, 4);
+DW.onlineCodeStatus = async function (code, key) {   // open / full / gone / expired / invalid / badlink / unreachable
+  try { const r = await fetch(DW.onlineBase() + '/api/room?code=' + encodeURIComponent(code) + (key ? '&k=' + encodeURIComponent(key) : ''), { cache: 'no-store' }); return (await r.json()).status; }
   catch (e) { return 'unreachable'; }
+};
+
+// Dec 1 — INVITE LINKS.  <online server>/?join=<4-digit code>&k=<8-char invite key>
+// The code finds the room (exactly like typing it); the key, which only the host's room hands out, proves the link
+// belongs to THAT room — so an old link can never drop someone into a newer room that reuses the code.
+DW.ONLINE_KEY_RE = /^[A-Za-z0-9]{8}$/;
+DW.onlineInviteURL = function (code, key) {
+  const base = DW.onlineBase(); if (!base || !DW.ONLINE_CODE_RE.test(String(code)) || !DW.ONLINE_KEY_RE.test(String(key || ''))) return '';
+  return base + '/?join=' + code + '&k=' + key;
+};
+// Reads an invite from a page address. → null (no invite) | { code, key } | { bad: true, code } (a broken/cut-off link)
+DW.onlineParseInvite = function (href) {
+  let u; try { u = new URL(href); } catch (e) { return null; }
+  if (!u.searchParams.has('join')) return null;
+  const code = String(u.searchParams.get('join') || '').trim(), key = String(u.searchParams.get('k') || '').trim();
+  if (!DW.ONLINE_CODE_RE.test(code) || !DW.ONLINE_KEY_RE.test(key)) return { bad: true, code: DW.onlineCleanCode(code) };
+  return { code, key };
+};
+// The invite this page was opened with (if any). It stays in the address bar until the player taps the title screen
+// (so a refresh before that keeps it); once used it is removed, so a later refresh returns to the seat instead.
+DW.onlineInvite = {
+  pending: null,
+  read() { try { this.pending = typeof location !== 'undefined' ? DW.onlineParseInvite(location.href) : null; } catch (e) { this.pending = null; } return this.pending; },
+  take() { const v = this.pending; this.pending = null; DW.onlineSetURL(); return v; },
+};
+// Copy text to the clipboard: the async Clipboard API (needs HTTPS / a tap), then the old execCommand way (older
+// iOS Safari, in-app browsers, http pages). → Promise<boolean>. When both fail the page shows the text, selected,
+// for a long-press / Ctrl+C copy.
+DW.copyText = function (text) {
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand && document.execCommand('copy'); document.body.removeChild(ta); return !!ok;
+    } catch (e) { return false; }
+  };
+  try { if (navigator.clipboard && navigator.clipboard.writeText && (typeof isSecureContext === 'undefined' || isSecureContext)) return navigator.clipboard.writeText(text).then(() => true, () => legacy()); } catch (e) {}
+  return Promise.resolve(legacy());
 };
 // The room this browser TAB is in (survives a refresh of this tab only — sessionStorage), so a refresh rejoins it.
 DW.onlineSeat = {
@@ -13801,19 +13841,19 @@ DW.onlineSeat = {
   set(v) { try { sessionStorage.setItem(this.key, JSON.stringify(Object.assign({ at: Date.now() }, v))); } catch (e) {} },
   clear() { try { sessionStorage.removeItem(this.key); } catch (e) {} },
 };
-DW.onlineSetURL = function () {   // (Update 19: rooms are no longer in the address — only clears an old ?room= link)
-  try { const u = new URL(location.href); if (u.searchParams.has('room')) { u.searchParams.delete('room'); history.replaceState(null, '', u.toString()); } } catch (e) {}
+DW.onlineSetURL = function () {   // removes room info from the address: an old Update-14 ?room= link, or a used ?join=…&k=… invite
+  try { const u = new URL(location.href); let ch = false; for (const p of ['room', 'join', 'k']) if (u.searchParams.has(p)) { u.searchParams.delete(p); ch = true; } if (ch) history.replaceState(null, '', u.toString()); } catch (e) {}
 };
 
 DW.OnlineClient = class extends DW.NetClient {
   constructor(h) { super(h); this.token = ''; this.ka = setInterval(() => this.raw({ t: 'ka' }), 15000); }
   get label() { return 'online server'; }
   url() { return DW.onlineBase().replace(/^http/, 'ws') + '/online'; }
-  start(role, code, token, id) { this.role = role; this.code = code || ''; this.token = token || ''; this.roomId = id || ''; this.closing = false; this.open(); }
+  start(role, code, token, id, key) { this.role = role; this.code = String(code || ''); this.token = token || ''; this.roomId = id || ''; this.key = key || ''; this.closing = false; this.open(); }
   hello() {   // (also re-sent after every reconnect: once we hold a seat we always take it back with its token)
     if (this.roomId && this.token) this.raw({ t: 'rejoin', id: this.roomId, token: this.token });
     else if (this.role === 'host') this.raw({ t: 'create' });
-    else this.raw({ t: 'join', code: this.code });
+    else this.raw(this.key ? { t: 'join', code: this.code, key: this.key } : { t: 'join', code: this.code });   // typed code and invite link: the same join
   }
   // Update 16 — TEST ONLY: add ?lag=MS (and optionally &loss=PCT) to the page address to simulate a worse connection on THIS
   // device: game messages it sends are held back MS ms (± a little jitter) and PCT % of them are dropped. Lets you watch
@@ -13827,8 +13867,12 @@ DW.OnlineClient = class extends DW.NetClient {
   close() { clearInterval(this.ka); super.close(); }
 };
 
-// Update 19: invite links are gone — an old /?room=… address opens the game normally (the leftover part is removed)
-if (typeof location !== 'undefined' && typeof history !== 'undefined') DW.onlineSetURL();
+// An old Update-14 /?room=… address opens the game normally (that leftover part is removed). Dec 1: a ?join= invite is
+// remembered and kept in the address until the player taps the title screen.
+if (typeof location !== 'undefined' && typeof history !== 'undefined') {
+  try { const u = new URL(location.href); if (u.searchParams.has('room')) { u.searchParams.delete('room'); history.replaceState(null, '', u.toString()); } } catch (e) {}
+  DW.onlineInvite.read();
+}
 
 </script>
 <script>/* src/ui/menus.js */
@@ -13868,7 +13912,7 @@ DW.Menus = class {
     this.show(`<div class="title-wrap" data-act="start">
       <div class="kanji-logo">闇戦</div><h1 class="logo">DARK WAR</h1>
       <p class="tag">Beginner friendly · High skill ceiling</p>
-      <div class="blink">${DW.onlineSeat && DW.onlineSeat.get() && DW.onlineBase && DW.onlineBase() ? 'TAP TO RETURN TO YOUR ONLINE ROOM' : 'TAP TO START'}</div>
+      <div class="blink">${DW.onlineInvite && DW.onlineInvite.pending ? (DW.onlineInvite.pending.bad ? 'TAP TO START (INVITE LINK IS INCOMPLETE)' : 'TAP TO JOIN ROOM ' + this.esc(DW.onlineInvite.pending.code)) : DW.onlineSeat && DW.onlineSeat.get() && DW.onlineBase && DW.onlineBase() ? 'TAP TO RETURN TO YOUR ONLINE ROOM' : 'TAP TO START'}</div>
       <p class="small">Prototype · placeholder art & synthesized audio${DW.BUILD ? ' · ' + DW.BUILD.name : ''}</p></div>`, 'title');
   }
 
@@ -14292,10 +14336,13 @@ DW.Menus = class {
     this.show(`<div class="hdr"><button class="back" data-act="netleave">‹</button><h2>ONLINE ROOM</h2></div><div class="scroll">
       ${this.netStatus(n.status)}
       ${n.code ? `<p style="text-align:center">Your room code:</p><div class="roomcode" id="roomcode" aria-label="Room code ${n.code.split('').join(' ')}">${this.esc(n.code)}</div>
-        <div class="row"><button class="primary" data-act="onlinecopy">COPY CODE</button>${typeof navigator !== 'undefined' && navigator.share ? '<button data-act="onlineshare">SHARE…</button>' : ''}</div>
+        <div class="row"><button class="primary" data-act="onlinecopy">COPY CODE</button>${n.invite ? '<button class="primary" data-act="onlinecopylink">COPY INVITE LINK</button>' : ''}${typeof navigator !== 'undefined' && navigator.share ? '<button data-act="onlineshare">SHARE…</button>' : ''}</div>
         ${n.copied ? `<p class="desc" style="text-align:center">${this.esc(n.copied)}</p>` : ''}
-        <p class="desc">Your friend opens DARK WAR → <b>ONLINE MULTIPLAYER</b>, types <b>${this.esc(n.code)}</b> and presses JOIN. You'll both go to character select. Only one friend can join; the code stops working when you leave the room.</p>` : '<p class="desc">Creating your room…</p>'}
+        ${n.showLink && n.invite ? `<input id="invitelink" class="net-input" type="text" readonly style="width:100%;font-size:14px" aria-label="Invite link" value="${this.esc(DW.onlineInviteURL(n.code, n.invite))}">` : ''}
+        <p class="desc">Your friend opens DARK WAR → <b>ONLINE MULTIPLAYER</b>, types <b>${this.esc(n.code)}</b> and presses JOIN${n.invite ? ' — or just opens your invite link' : ''}. You'll both go to character select. Only one friend can join; the code${n.invite ? ' and link stop' : ' stops'} working when you leave the room.</p>` : '<p class="desc">Creating your room…</p>'}
       <div class="row"><button data-act="netleave">LEAVE ROOM</button></div></div>`, 'settings');
+    const li = this.root.querySelector('#invitelink');   // Dec 1: copy fallback — the link, selected, ready for long-press / Ctrl+C
+    if (li) { const sel = () => { try { li.focus(); li.select(); li.setSelectionRange(0, li.value.length); } catch (e) {} }; li.addEventListener('focus', sel); li.addEventListener('pointerup', sel); sel(); }
   }
   onlineJoin(v) {   // joined, waiting for the host (or a refresh coming back)
     this.show(`<div class="hdr"><button class="back" data-act="netleave">‹</button><h2>ONLINE</h2></div><div class="scroll">
@@ -14716,6 +14763,7 @@ DW.Game = class {
     const s = this.sel, m = this.menus;
     switch (act) {
       case 'start': DW.Sound.play('uiStart'); DW.Voice.unlock(); DW.Voice.title(); this.music('menu'); this.scene = 'menu';
+        if (DW.onlineInvite && DW.onlineInvite.pending) { this.netAction('onlineinvite', {}); break; }   // Dec 1: opened from an invite link → join that room
         if (DW.onlineSeat && DW.onlineSeat.get() && DW.onlineBase && DW.onlineBase()) { this.netAction('onlineresume', {}); break; }   // Update 19: this tab was in an online room before a refresh
         m.main(); break;
       case 'back': this.back(); break;
@@ -14815,7 +14863,7 @@ DW.Game = class {
       case 'resetkeys': this.controls.keymap = JSON.parse(JSON.stringify(DW.DEFAULT_KEYS)); this.save('keymap', null); m.settings(this.settings); break;
       case 'net': case 'nethost': case 'netjoin': case 'netjoingo': case 'netleave': case 'npick': case 'ncolor': case 'nscheme':
       case 'nready': case 'netrematch': case 'netresume':
-      case 'online': case 'onlinecreate': case 'onlinejoin': case 'onlinecopy': case 'onlineshare': case 'onlineresume': this.netAction(act, d); break;
+      case 'online': case 'onlinecreate': case 'onlinejoin': case 'onlinecopy': case 'onlinecopylink': case 'onlineshare': case 'onlineresume': case 'onlineinvite': this.netAction(act, d); break;
       case 'tutorial': { const tr = this.tutorial && this.tutorial.track; if (this.scene === 'fight') { this.attract(); this.paused = false; } this.scene = 'tutorialmenu'; m.tutorialIntro(tr || 'beginner', s.schemes[0]); break; }
       case 'lesson': this.startLesson(+d.idx, d.track || 'beginner'); break;
       case 'tutrack': m.tutorialIntro(d.track, s.schemes[0]); break;
@@ -15138,21 +15186,40 @@ Object.assign(DW.Game.prototype, {
         break;
       case 'onlinejoin': {   // the JOIN button: check the code, then connect
         const inp = this.uiRoot.querySelector('#onlinecode'), code = DW.onlineCleanCode(inp && inp.value);
-        const v = this.onlineView = { code, status: null };
-        if (!DW.ONLINE_CODE_RE.test(code)) { v.status = { text: 'Type the 4-digit room code your friend sees on their screen.', level: 'bad' }; m.onlineMenu(v); break; }
-        v.status = { text: `Joining room ${code}…`, level: 'warn' }; v.busy = true; this.scene = 'onlinemenu'; m.onlineMenu(v);
-        this.netOpen('guest', code, 'online');
+        if (!DW.ONLINE_CODE_RE.test(code)) { this.onlineView = { code, status: { text: 'A room code is exactly 4 digits — type the code your friend sees on their screen.', level: 'bad' } }; m.onlineMenu(this.onlineView); break; }
+        this.onlineJoinRoom(code, '');
         break;
       }
-      case 'onlinecopy': {
+      case 'onlineinvite': {   // Dec 1: the page was opened from an invite link (?join=CODE&k=KEY) → same join as a typed code
+        const inv = DW.onlineInvite.take(); if (!inv) { m.main(); return; }
+        if (this.net) this.netClose();
+        this.scene = 'onlinemenu';
+        if (inv.bad) { this.onlineView = { code: inv.code || '', status: { text: 'That invite link is broken or incomplete. Ask your friend to copy it again — or type their 4-digit room code below.', level: 'bad' } }; m.onlineMenu(this.onlineView); break; }
+        const seat = DW.onlineSeat.get();
+        if (seat && seat.code === inv.code) { this.netAction('onlineresume', {}); break; }   // this tab is already in that room (e.g. reopened the link): take the seat back
+        DW.onlineSeat.clear();   // a different room: the old seat (if any) is released by the server after its grace period
+        m.show(`<div class="center"><h2>ONLINE</h2><p class="desc">Opening invite to room ${m.esc(inv.code)}…</p></div>`, 'settings');
+        DW.onlineProbe().then(r => {
+          if (this.scene !== 'onlinemenu' || this.net) return;
+          if (!r.ok) { m.onlineUnavailable(r.why); return; }
+          this.onlineJoinRoom(inv.code, inv.key);
+        });
+        break;
+      }
+      case 'onlinecopy': case 'onlinecopylink': {   // Dec 1: COPY CODE / COPY INVITE LINK (with a fallback for browsers that block the clipboard)
         const n2 = this.net; if (!n2 || !n2.code) return;
-        const done = (ok) => { n2.copied = ok ? `Code ${n2.code} copied.` : 'Copy didn\'t work here — just read the code out or type it to your friend.'; if (this.scene === 'onlinehost') m.onlineHostWait(n2); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(n2.code).then(() => done(true), () => done(false)); else done(false);
+        const link = act === 'onlinecopylink', text = link ? DW.onlineInviteURL(n2.code, n2.invite) : n2.code; if (!text) return;
+        const done = (ok) => { if (this.net !== n2) return;
+          n2.copied = ok ? (link ? 'Invite link copied — paste it to your friend (Discord, text, anywhere).' : `Code ${n2.code} copied.`) : (link ? 'Your browser blocked copying — press and hold the link below (or select it and press Ctrl+C) to copy it.' : 'Copy didn\'t work here — just read the code out or type it to your friend.');
+          n2.showLink = link && !ok; if (this.scene === 'onlinehost') m.onlineHostWait(n2); };
+        DW.copyText(text).then(done, () => done(false));
         break;
       }
       case 'onlineshare': {
         const n2 = this.net; if (!n2 || !n2.code || !navigator.share) return;
-        navigator.share({ title: 'DARK WAR', text: `Fight me in DARK WAR! Open ${DW.onlineBase()} → ONLINE MULTIPLAYER → JOIN, and type the room code ${n2.code}.` }).catch(() => {});
+        const url = DW.onlineInviteURL(n2.code, n2.invite);
+        navigator.share(url ? { title: 'DARK WAR', text: `Fight me in DARK WAR! Tap the link to join my room (code ${n2.code}).`, url }
+          : { title: 'DARK WAR', text: `Fight me in DARK WAR! Open ${DW.onlineBase()} → ONLINE MULTIPLAYER → JOIN, and type the room code ${n2.code}.` }).catch(() => {});
         break;
       }
       case 'onlineresume': {   // this tab was refreshed while in a room: take the seat back
@@ -15180,8 +15247,15 @@ Object.assign(DW.Game.prototype, {
     }
   },
 
+  // Dec 1: the ONE way a guest joins an online room — used by the JOIN button (key = '') and by invite links (key = the link's key)
+  onlineJoinRoom(code, key) {
+    code = String(code); if (!DW.ONLINE_CODE_RE.test(code)) return;
+    this.onlineView = { code, status: { text: key ? `Joining room ${code} from the invite link…` : `Joining room ${code}…`, level: 'warn' }, busy: true };
+    this.scene = 'onlinemenu'; this.menus.onlineMenu(this.onlineView);
+    this.netOpen('guest', code, 'online', '', '', key || '');
+  },
   // ---------------------------------------------------------------- connection
-  netOpen(role, code, kind = 'wifi', token = '', roomId = '') {
+  netOpen(role, code, kind = 'wifi', token = '', roomId = '', inviteKey = '') {
     if (this.net) this.netClose();
     const last = this.load('netPick') || {};
     const mine = { char: DW.CHARACTERS[last.char] ? last.char : 'ren', color: last.color || 0, scheme: this.settings.schemeP1 || 'traditional', ready: false };
@@ -15203,7 +15277,10 @@ Object.assign(DW.Game.prototype, {
           return; }
         if (role === 'guest') { const v = this.netJoinView || {}; v.status = n.status; this.net = null; n.client.close(); if (this.scene === 'netjoin') this.menus.netJoin(v); } else this.netRefresh(); },
       room: (msg) => {
-        n.code = msg.code; if (msg.ips) n.ips = msg.ips; if (msg.port) n.port = msg.port;
+        // Dec 1: an online server that hands out anything but a 4-digit code (the old Update-14 server sent its 12-character
+        // room id here) can't be joined with the code box — say so instead of showing a code nobody can type.
+        if (online && !DW.ONLINE_CODE_RE.test(String(msg.code || ''))) { n.client.h.error('This online server is out of date (it gave a room code that isn\'t 4 digits). The server needs the latest online/server.js — see docs/ONLINE.md.'); return; }
+        n.code = String(msg.code); if (msg.invite) n.invite = msg.invite; if (msg.ips) n.ips = msg.ips; if (msg.port) n.port = msg.port;
         if (online && msg.token) { DW.onlineSeat.set({ id: msg.id, code: msg.code, role: msg.role, token: msg.token }); DW.onlineSetURL(); }
         n.peerOn = msg.peer;
         if (online && role === 'guest' && this.scene === 'onlinemenu') this.scene = 'onlinejoin';
@@ -15222,7 +15299,7 @@ Object.assign(DW.Game.prototype, {
         this.netGone(online ? (msg && msg.why === 'expired' ? 'The room expired — the other player didn\'t come back.' : msg && msg.why === 'replaced' ? 'This room was opened in another tab.' : 'The player who created the room left.') : 'The host closed the game.'); },
       message: (msg) => this.netMessage(msg),
     });
-    n.client.start(role, code, token, roomId);
+    n.client.start(role, code, token, roomId, inviteKey);
   },
   netClose() {
     const n = this.net; if (!n) return;
