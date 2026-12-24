@@ -531,6 +531,32 @@ canvas.portrait.big{width:140px;height:170px;display:block;margin:0 auto}
     .result-body .stats { margin-block: 4px; }
     .result-body .menu { gap: 6px; margin-top: 8px; }
   }
+  /* Unified Update 15: the online room */
+  .nmodes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 12px 0; }
+  .nmode { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: clamp(110px,34cqh,230px); padding: 12px; }
+  .nmode .nmk { font: 700 clamp(26px,9cqh,54px)/1 "Hiragino Mincho ProN","Yu Mincho",serif; color: #ffd27a; } .nmode b { font: 900 clamp(17px,3.4cqw,26px) Georgia,serif; letter-spacing: 2px; } .nmode small { font: 400 13px/1.3 system-ui; color: #d8ccd0; }
+  .nmode:disabled { opacity: .62; }
+  .nready { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px auto; width: 100%; }
+  .nready > div { padding: 5px 9px; border-left: 4px solid #6a5e64; background: #1a1418; font: 13px/1.25 system-ui; min-width: 0; min-height: 42px; } .nready b { display: block; font-size: 11px; letter-spacing: 1px; }
+  .nready [data-side="me"] b { color: #7ee0ff; } .nready [data-side="opp"] b { color: #ffa24d; } .nready .ok { border-color: #5fd38a; background: #142018; }
+  .nswitch { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; border: 2px solid #ffd27a; background: #241a10; font: 700 14px/1.25 system-ui; color: #ffe9b8; margin: 4px auto; } .nswitch[hidden], .nswitch [hidden], .nvote [hidden] { display: none; }
+  .nswitch button { min-height: 44px; min-width: 0; padding: 4px 11px; margin: 0; width: auto; } #ui .nswitch .primary { background: #1d5a34; border-color: #7dff9a; } .nbtns { display: inline-flex; gap: 6px; }
+  .result-body .nmenu { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; } .result-body .nmenu button { min-height: 44px; padding: 5px 6px; margin: 0; width: 100%; font-size: 14px; }
+  .result-body .nmenu .on { background: #1d5a34; border-color: #7dff9a; color: #fff; } .nmenu button:disabled { opacity: .45; }
+  .stage-picker .nvres { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; border: 0; padding: 4px 0; background: none; } .nvres > div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; min-width: 0; padding: 4px 6px; background: #1a1418; border-left: 4px solid #6a5e64; } .nvres > div.ok { border-color: #5fd38a; background: #142018; }
+  .vm { font: 900 11px/1 system-ui; letter-spacing: .5px; padding: 4px 6px; border-radius: 3px; color: #071218; white-space: nowrap; } .vm.you { background: #7ee0ff; } .vm.opp { background: #ff9c40; }
+  .vmarks { position: absolute; top: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 4px; pointer-events: none; } .vmarks .vm { visibility: hidden; box-shadow: 0 0 0 2px #000; }
+  .stcard.v-you .vmarks .you, .stcard.v-opp .vmarks .opp { visibility: visible; }
+  .stage-list .stcard.v-you { outline: 3px dashed #7ee0ff; outline-offset: -3px; } .stage-list .stcard.v-you-ok { outline-style: solid; }
+  .stage-list .stcard.v-opp { box-shadow: inset 0 -7px 0 -1px #ff9c4088; } .stage-list .stcard.v-opp-ok { box-shadow: inset 0 -7px 0 -1px #ff9c40; }
+  @container menu-ui (min-width: 900px) and (min-height: 481px) { .net-vote .stage-list { grid-template-columns: repeat(4,minmax(0,1fr)); max-width: 1180px; } .net-vote > :is(.hdr,.scroll,.vres) { max-width: 1180px !important; width: 100% !important; } }
+  .net-vote .stcard:disabled { opacity: 1; } .nvote { justify-content: center; } .nvote button { min-height: 44px; }
+  .ntviews { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .ntviews button { min-height: 44px; padding: 4px; margin: 0; font-size: 12.5px; }
+  .ntnote { margin: 0 0 6px; } .net-training .training-grid button:disabled { opacity: .55; } .net-training .seg button.on, .net-training .ntviews button.on, .net-training .training-group > button.on { background: #1d5a34; border-color: #7dff9a; } .net-training .row.seg { margin: 0; } .net-training .row.seg button { min-height: 44px; min-width: 36px; padding: 4px 3px; font-size: 13px; } .net-training .aihplbl { font-size: 12px; }
+  #netprompt { box-sizing: border-box; position: fixed; left: 50%; transform: translateX(-50%); z-index: 41; max-width: min(94vw, 640px); width: max-content; display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 12px; border: 2px solid #ffd27a; border-radius: 6px; background: #191019f2; color: #ffe9b8; font: 700 13px/1.25 system-ui; text-align: center; touch-action: manipulation; }
+  #netprompt button { min-height: 44px; min-width: 84px; padding: 4px 12px; font: 800 14px system-ui; color: #fff; background: #2a2028; border: 1px solid #9a8c90; border-radius: 4px; cursor: pointer; } #netprompt button.primary { background: #1d5a34; border-color: #7dff9a; }
+  @container menu-ui (min-width: 560px) { .net-results .result-body { width: min(100%,680px); margin-inline: auto; } .result-body .nmenu { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: none; } }
+  @container menu-ui (max-height: 480px) { .nready > div { min-height: 0; padding: 3px 8px; } .nready > div, .nready b { display: flex; gap: 6px; align-items: center; } .nmode { min-height: 118px; } .net-results .stats { font-size: 12px; margin-block: 2px !important; } }
   /* The move list has a compact fixed toolbar and one scrollable command reference. */
   .screen.movelist {
     --content: 1140px;
@@ -842,7 +868,7 @@ canvas.portrait.big{width:140px;height:170px;display:block;margin:0 auto}
 <div id="ui"></div>
 <button id="fullscreen" type="button" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 <div id="fullscreen-note" role="status" hidden></div>
-<meta name="dw-build" content="Dark War — Unified Update 14 New Faces, Five Outfits and Finishers (on Unified Update 13 Smooth Everywhere and Boss Raizan · on Unified Update 12 Refinements, Desktop Speed and Combat Patch · on Unified Update 11 Style B Character Overhaul · on Unified Update 10 · on Unified Update 9 · on Unified Update 8 · on Unified Update 7 · on DBFZ Overhaul Test 1.1 · on Unified Update 6 Checkpoint 4b · on Unified Update 5 · on Unified Update 4 · on Unified Update 3 Stage 4B) (Unified Edition 7 line) · 2026-12-24"><script>var DW = (globalThis.DW = globalThis.DW || {}); DW.BUILD = { name: "Dark War — Unified Update 14 New Faces, Five Outfits and Finishers (on Unified Update 13 Smooth Everywhere and Boss Raizan · on Unified Update 12 Refinements, Desktop Speed and Combat Patch · on Unified Update 11 Style B Character Overhaul · on Unified Update 10 · on Unified Update 9 · on Unified Update 8 · on Unified Update 7 · on DBFZ Overhaul Test 1.1 · on Unified Update 6 Checkpoint 4b · on Unified Update 5 · on Unified Update 4 · on Unified Update 3 Stage 4B) (Unified Edition 7 line)", date: "2026-12-24", rollback: true };</script>
+<meta name="dw-build" content="Dark War — Unified Update 15 Online Training and Room Flow (on Unified Update 14 New Faces, Five Outfits and Finishers · on Unified Update 13 Smooth Everywhere and Boss Raizan · on Unified Update 12 Refinements, Desktop Speed and Combat Patch · on Unified Update 11 Style B Character Overhaul · on Unified Update 10 · on Unified Update 9 · on Unified Update 8 · on Unified Update 7 · on DBFZ Overhaul Test 1.1 · on Unified Update 6 Checkpoint 4b · on Unified Update 5 · on Unified Update 4 · on Unified Update 3 Stage 4B) (Unified Edition 7 line) · 2026-12-24"><script>var DW = (globalThis.DW = globalThis.DW || {}); DW.BUILD = { name: "Dark War — Unified Update 15 Online Training and Room Flow (on Unified Update 14 New Faces, Five Outfits and Finishers · on Unified Update 13 Smooth Everywhere and Boss Raizan · on Unified Update 12 Refinements, Desktop Speed and Combat Patch · on Unified Update 11 Style B Character Overhaul · on Unified Update 10 · on Unified Update 9 · on Unified Update 8 · on Unified Update 7 · on DBFZ Overhaul Test 1.1 · on Unified Update 6 Checkpoint 4b · on Unified Update 5 · on Unified Update 4 · on Unified Update 3 Stage 4B) (Unified Edition 7 line)", date: "2026-12-24", rollback: true };</script>
 <script>/* src/core/config.js */
 // DARK WAR — global tunables. Everything balance-related lives here or in character data.
 // Units: pixels (world space) and frames (60 per second). Y is height above the ground (up = positive).
@@ -11937,6 +11963,110 @@ DW.NetGuest = class {
 };
 
 </script>
+<script>/* src/net/nettrain.js */
+// DARK WAR — ONLINE TRAINING rules (Unified Update 15). DOM-free: runs (and is tested) in Node too.
+//
+// Everything the two players share in online training — meter, health, position resets, character options — is changed by a COMMAND that
+// travels inside the player's input for ONE frame (bits 16+ of the rollback input number; the buttons use bits 0–14). So a command
+//   • takes effect on the same simulation frame on both devices,
+//   • is re-applied on that frame when the rollback rewinds over it, and is part of every confirmed state that is compared,
+//   • is re-sent until acknowledged and never repeated by input prediction — exactly like a button press, only never "held".
+// The room's host (P1) may send every command; the guest (P2) only a position reset — the rule is checked HERE, on both devices.
+// None of this runs unless match.training.net exists, and only DW.NetTraining.options() (an online TRAINING match) creates it.
+var DW = (globalThis.DW = globalThis.DW || {});
+
+DW.NetTraining = {
+  KEYS: 0xffff,                                     // the part of an input number that is buttons
+  OPS: ['', 'reset', 'meter', 'health', 'spirits', 'teleports', 'puppets', 'shards', 'ecInfinite', 'ecLock', 'ecMastery', 'venom', 'venomHold', 'techRoll', 'techThrow'],
+  METER: ['normal', 'full', 'refill'], SHARDS: [3, 2, 1, 'unlimited'],
+  LEFT: 1, RIGHT: 2, SWAP: 4,                       // reset: which corner, and P1 on the right
+  HP_WAIT: 50, METER_WAIT: 60,
+  // op (4 bits) · who (1 bit) · value (6 bits), placed above the buttons
+  code(op, who = 0, v = 0) { const k = this.OPS.indexOf(op); return k > 0 ? (k | (who ? 1 : 0) << 4 | (v & 63) << 5) << 16 : 0; },
+  of(bits) { const c = (bits >>> 16) & 0x7ff; return c ? { op: this.OPS[c & 15], who: (c >> 4) & 1, v: (c >> 5) & 63 } : null; },
+
+  // the training options an online training match starts with (S = what the room used last, or nothing)
+  options(S) {
+    S = S || {}; const two = (a, d) => [0, 1].map(i => a && a[i] !== undefined && a[i] !== null ? a[i] : d);
+    return { autoRefill: true, infiniteMeter: false, aiHealth: 'normal', eclipsePractice: true, healthMode: S.healthMode === 'noregen' ? 'noregen' : 'normal',
+      msCharges: this.SHARDS.includes(S.msCharges) ? S.msCharges : 3, noSpiritCD: !!S.noSpiritCD, infTeleports: !!S.infTeleports, noPuppets: !!S.noPuppets,
+      net: { meter: two(S.meter, 'normal').map(m => this.METER.includes(m) ? m : 'normal'), tech: two(S.tech, 0), throwTech: two(S.throwTech, 0), last: 0, hp: [this.HP_WAIT, this.HP_WAIT], mt: [this.METER_WAIT, this.METER_WAIT] } };
+  },
+  // what is kept when the fighters, the stage or the mode change and training starts again
+  settings(m) { const T = m && m.training, N = T && T.net; return N ? { healthMode: T.healthMode, msCharges: T.msCharges, noSpiritCD: !!T.noSpiritCD, infTeleports: !!T.infTeleports, noPuppets: !!T.noPuppets, meter: N.meter.slice(), tech: N.tech.slice(), throwTech: N.throwTech.slice() } : null; },
+  begin(m) { for (const f of m.fighters) if (f.msTrue && DW.MirrorForms) f.msCharges = DW.MirrorForms.startCharges(m); this.puppets(m); for (const f of m.fighters) this.fill(m, f); },
+
+  full(f) { f.meter = 300; if (f.state !== 'break') f.brk = DW.CONFIG.break.max; },
+  fill(m, f) { if (m.training.net.meter[f.id] !== 'normal') this.full(f); },
+  puppets(m) { for (const f of m.fighters) if (f.char.id === 'ayakashi') { if (m.training.noPuppets) f.puppet = null; else if (!f.puppet) f.puppet = DW.PUPPET.create(f); } },
+
+  // both fighters back to a clean, standing start at the chosen place — whatever was going on
+  reset(m, v) {
+    const N = m.training.net; N.last = v & 7;
+    m.trainingReset({ left: !!(v & this.LEFT), right: !!(v & this.RIGHT), down: !!(v & this.SWAP) });
+    m.roundState = 'fight'; m.stateTimer = 0; m.koWait = 0; m.roundWinner = undefined; m.superInfo = null; m.eclipseAwakening = null; m.impact = 0; m.impactInfo = null; m.impactMulti = null;
+    m.refillAt = [-1, -1]; m.lastCombo = [null, null]; m.lastFrameInfo = null; m.venomLast = null; m.entities = [];
+    // (what a round change never meets in the middle, because it waits for the KO: being held aloft by Kurogane's meteors, his curse's lift, a
+    // throw's or Super's half-played look, a hit pose's tilt)
+    for (const f of m.fighters) { f.floatT = 0; f.curseLift = 0; f.curseFrom = undefined; f.seqForm = f.seqGrin = f.seqCharge = f.seqWeapon = f.seqClones = f.seqHand = null; f.seqSpin = 0; f.relRot = 0; f.jumpTarget = null; f.superJump = false; f.fromHit = false; for (const b of DW.BUTTONS) f.input.consume(b); f.input.consumeJump(); this.fill(m, f); }
+    this.puppets(m); N.hp = [this.HP_WAIT, this.HP_WAIT]; N.mt = [this.METER_WAIT, this.METER_WAIT];
+  },
+
+  // one command, sent by player `from`. false = not allowed / not known (nothing changes, on either device)
+  apply(m, from, c) {
+    const T = m.training, N = T.net, on = c.v === 1;
+    if (from !== 0 && c.op !== 'reset') return false;
+    switch (c.op) {
+      case 'reset': this.reset(m, c.v); break;
+      case 'meter': if (!this.METER[c.v]) return false; N.meter[c.who] = this.METER[c.v]; this.fill(m, m.fighters[c.who]); N.mt[c.who] = this.METER_WAIT; break;
+      case 'health': T.healthMode = on ? 'noregen' : 'normal'; m.refillAt = [-1, -1]; break;
+      case 'spirits': T.noSpiritCD = on; break;
+      case 'teleports': T.infTeleports = on; break;
+      case 'puppets': T.noPuppets = on; this.puppets(m); break;
+      case 'shards': if (this.SHARDS[c.v] === undefined) return false; T.msCharges = this.SHARDS[c.v]; for (const f of m.fighters) if (f.msTrue) f.msCharges = DW.MirrorForms.startCharges(m); break;
+      case 'ecInfinite': if (!m.setEclipsePractice(c.who, 'infinite', on)) return false; break;
+      case 'ecLock': if (!m.setEclipsePractice(c.who, 'locked', on)) return false; break;
+      case 'ecMastery': if (!m.setEclipsePractice(c.who, 'mastery', c.v)) return false; break;
+      case 'venom': if (!m.setVenomPractice(c.who, c.v)) return false; break;
+      case 'venomHold': { const f = m.fighters[c.who]; if (!f.char.venom) return false; (T.venomNoExpiry ||= [])[c.who] = on; break; }
+      case 'techRoll': if (!DW.DUMMY_TECH_ROLLS[c.v]) return false; N.tech[c.who] = c.v; break;
+      case 'techThrow': N.throwTech[c.who] = on ? 1 : 0; break;
+      default: return false;
+    }
+    m.emit({ type: 'nettrain', who: from, id: c.op, kind: c.who + ':' + c.v });
+    return true;
+  },
+
+  // before the step of a frame: the commands of both players' inputs, then the recovery helpers. in = [frame P1, frame P2]
+  before(m, bits, inp) {
+    for (let i = 0; i < 2; i++) { const c = this.of(bits[i] || 0); if (c) this.apply(m, i, c); }
+    const N = m.training.net; if (m.roundState !== 'fight') return;
+    for (let i = 0; i < 2; i++) {   // AUTO TECH: the same button press the training dummy makes, on the same frame (off unless the host turns it on)
+      const f = m.fighters[i], st = f.state; if (!(st === 'knockdown' && N.tech[i]) && !(st === 'grabbed' && N.throwTech[i])) continue;
+      const D = this.helper ||= new DW.Dummy(0, 'stand'); D.id = i; D.techRoll = DW.DUMMY_TECH_ROLLS[N.tech[i]]; D.techThrows = !!N.throwTech[i];
+      const w = D.think(m); if (w.dash || w.grab) Object.assign(inp[i], DW.emptyInputFrame(), w);
+    }
+  },
+  // after the step: health and meter come back
+  after(m) {
+    const T = m.training, N = T.net;
+    if (m.roundState !== 'fight' || m.cinematic || m.finish || m.fate || m.solunaShow || m.eclipseAwakening || m.superFreeze > 0 || m.impact > 0) return;
+    for (let i = 0; i < 2; i++) {
+      const f = m.fighters[i], hit = m.combos[1 - i].active || f.hitstop > 0 || ['hitstun', 'airhit', 'blockstun', 'grabbed', 'knockdown', 'repelled', 'cine', 'ko'].includes(f.state);
+      // health: also after chip damage, throws and poison (a finished combo already refills it — the same rule as offline)
+      if (T.healthMode === 'noregen' || f.health >= f.char.health || hit || (f.venom && f.venom.stacks > 0)) N.hp[i] = this.HP_WAIT;
+      else if (--N.hp[i] <= 0) { f.health = f.char.health; N.hp[i] = this.HP_WAIT; }
+      // meter: FULL never runs out · AUTO REFILL is really spent, then comes back a second after the combo / Super
+      if (N.meter[i] === 'full') this.full(f);
+      else if (N.meter[i] === 'refill') {
+        const low = f.meter < 300 || (f.state !== 'break' && f.brk < DW.CONFIG.break.max), busy = m.combos[i].active || f.state === 'break' || (f.move && f.move.super);
+        if (!low || busy) N.mt[i] = this.METER_WAIT; else if (--N.mt[i] <= 0) { this.full(f); N.mt[i] = this.METER_WAIT; }
+      }
+    }
+  },
+};
+
+</script>
 <script>/* src/net/rollback.js */
 // DARK WAR — ROLLBACK netcode for online matches (Update 16). DOM-free: runs (and is tested) in Node too.
 //
@@ -11986,7 +12116,7 @@ DW.NetRollback = class {
     this.lastSched = 0; this.lastRemote = 0; this.remoteAck = 0; this.remoteCf = 0; this.confirmed = 0; this.rbFrom = 0;
     this.myHash = new Map(); this.theirHash = new Map(); this.waitingSnap = false; this.lastMsg = this.now(); this.stallTicks = 0; this.tickN = 0;
     this.stats = { rollbacks: 0, frames: 0, maxDepth: 0, lastDepth: 0, skipped: 0, stalls: 0, desyncs: 0, resyncs: 0, predicted: 0, mispredicted: 0 };
-    this.confirmedResult = false; this.delayCheckAt = 0; this.pending = 0;
+    this.confirmedResult = false; this.delayCheckAt = 0; this.pending = 0; this.cmds = [];
   }
   // ---------------------------------------------------------------- lifecycle
   begin(match, opts) {
@@ -11994,6 +12124,9 @@ DW.NetRollback = class {
     const f = match.frame; this.lastSched = f; this.lastRemote = f; this.remoteAck = f; this.confirmed = f; this.remoteCf = f; this.local.set(f, 0); this.remote.set(f, 0);
     this.snaps.set(f, DW.NetSnap.save(match));
   }
+  // UU15 (online training): a command goes out with my next newly scheduled input, one per frame (see src/net/nettrain.js)
+  command(code) { if (code && this.match && this.match.training.net && this.cmds.length < 16) this.cmds.push(code); }
+  get matchId() { return this.opts ? this.opts.id : undefined; }   // UU15: a rematch starts while both sides still run the old match — its late packets must not be taken for the new one's
   start(match, opts) { this.begin(match, opts); this.tx.send({ t: 'start', opts, rb: 1 }); }   // room creator
   get stalled() { return this.stallTicks > 8 || this.now() - this.lastMsg > this.stallMs * 2; }
   get resyncs() { return this.stats.resyncs; }
@@ -12001,7 +12134,7 @@ DW.NetRollback = class {
   onMessage(msg) {
     this.lastMsg = this.now();
     if (msg.t === 'ri') {
-      if (!this.match || this.waitingSnap) return;
+      if (!this.match || this.waitingSnap || msg.m !== this.matchId) return;
       if (msg.ack > this.remoteAck) this.remoteAck = msg.ack;
       if (msg.cf !== undefined) this.remoteCf = msg.cf;
       for (let i = 0; i < msg.b.length; i++) {
@@ -12013,7 +12146,7 @@ DW.NetRollback = class {
       // a frame simulated with a prediction whose real input is now known and equal: nothing to redo
       return;
     }
-    if (msg.t === 'rh') { this.theirHash.set(msg.f, msg.h); this.checkHash(msg.f); return; }
+    if (msg.t === 'rh') { if (msg.m !== this.matchId) return; this.theirHash.set(msg.f, msg.h); this.checkHash(msg.f); return; }
     if (msg.t === 'start') { if (this.makeMatch) { const m = this.makeMatch(msg.opts); this.begin(m, msg.opts); } return; }
     if (msg.t === 'resync' || msg.t === 'hello') { if (this.me === 0) this.sendSnapshot(); return; }
     if (msg.t === 'rsnap') { this.loadSnapshot(msg); return; }
@@ -12038,9 +12171,10 @@ DW.NetRollback = class {
   }
   // the other side: replace everything from the authority's confirmed frame; keep playing from there
   loadSnapshot(msg) {
-    if (!this.match) { if (!this.makeMatch) return; this.match = this.makeMatch(msg.opts); this.opts = msg.opts; }
-    const m = this.match, keepLocal = this.local, mySched = this.lastSched, st = this.stats;
-    this.reset(); this.stats = st; this.opts = msg.opts;
+    const other = this.match && this.opts && msg.opts && msg.opts.id !== this.opts.id;   // UU15: they already started another match while I was away
+    if (!this.match || other) { if (!this.makeMatch) return; this.match = this.makeMatch(msg.opts); this.opts = msg.opts; if (other) this.reset(); }
+    const m = this.match, keepLocal = this.local, mySched = this.lastSched, st = this.stats, cmds = this.cmds;
+    this.reset(); this.stats = st; this.cmds = cmds; this.opts = msg.opts;
     DW.NetSnap.load(m, msg.data); m.frame = msg.f; m.events = [];
     const f = msg.f; this.confirmed = f; this.snaps.set(f, msg.data);
     msg.mine.forEach((b, i) => this.remote.set(f + 1 + i, b)); this.remote.set(f, 0); this.lastRemote = f + msg.mine.length;
@@ -12060,7 +12194,8 @@ DW.NetRollback = class {
     const enc = DW.NetCodec.enc(localInput), target = m.frame + 1 + this.delay;
     // (an input already sent is NEVER changed — a press made while the frame can't be scheduled carries to the next one)
     if (target <= this.lastSched) this.pending |= enc;
-    else { const hold = this.local.get(this.lastSched) || 0; for (let f = this.lastSched + 1; f < target; f++) this.local.set(f, hold | this.pending); this.local.set(target, enc | this.pending); this.pending = 0; this.lastSched = target; }
+    else { const hold = (this.local.get(this.lastSched) || 0) & 0xffff, cmd = this.cmds.length ? this.cmds.shift() : 0;   // (UU15: a command is never held)
+       for (let f = this.lastSched + 1; f < target; f++) this.local.set(f, hold | this.pending); this.local.set(target, enc | this.pending | cmd); this.pending = 0; this.lastSched = target; }
     // 2) correct the past if a real remote input differed from the prediction
     if (this.rbFrom) this.rollbackFrom(this.rbFrom, out);
     // 3) advance (unless too far ahead of the opponent's confirmed inputs, or time-syncing)
@@ -12087,14 +12222,17 @@ DW.NetRollback = class {
   sendInputs() {
     const from = Math.max(this.remoteAck + 1, this.lastSched - this.cfg.maxResend + 1), b = [];
     for (let f = from; f <= this.lastSched; f++) b.push(this.local.get(f) || 0);
-    this.tx.send({ t: 'ri', s: from, b, ack: this.lastRemote, cf: this.match ? this.match.frame : 0 });
+    this.tx.send({ t: 'ri', s: from, b, ack: this.lastRemote, cf: this.match ? this.match.frame : 0, m: this.matchId });
   }
-  remoteFor(f) { if (this.remote.has(f)) return this.remote.get(f); this.stats.predicted++; return this.remote.get(this.lastRemote) || 0; }
+  remoteFor(f) { if (this.remote.has(f)) return this.remote.get(f); this.stats.predicted++; return (this.remote.get(this.lastRemote) || 0) & 0xffff; }   // (UU15: buttons are predicted as held, a training command never)
   simulate(f, out) {
     const m = this.match, mine = this.local.get(f) || 0, theirs = this.remoteFor(f);
     this.used.set(f, theirs);
     const ia = DW.NetCodec.dec(this.me === 0 ? mine : theirs), ib = DW.NetCodec.dec(this.me === 0 ? theirs : mine);
+    const T = m.training.net ? DW.NetTraining : null;   // UU15: only an online TRAINING match has it
+    if (T) T.before(m, this.me === 0 ? [mine, theirs] : [theirs, mine], [ia, ib]);
     DW.netPreStep(m, ia, ib); m.step([ia, ib]);
+    if (T) T.after(m);
     this.snaps.set(f, DW.NetSnap.save(m));
     // Long-lived projectiles can resolve at different frames on a speculative timeline.
     // Wait for confirmation before presenting spell hits, KO cues and Eclipse Mastery milestones.
@@ -12130,7 +12268,7 @@ DW.NetRollback = class {
       const f = ++this.confirmed;
       const effects = this.pendingEffects.get(f);
       if (effects) { this.present(f, effects, out); this.pendingEffects.delete(f); }
-      if (f % this.cfg.hashEvery === 0 && this.snaps.has(f)) { const h = DW.snapHash(this.snaps.get(f)); this.myHash.set(f, h); this.tx.send({ t: 'rh', f, h }); this.checkHash(f); }
+      if (f % this.cfg.hashEvery === 0 && this.snaps.has(f)) { const h = DW.snapHash(this.snaps.get(f)); this.myHash.set(f, h); this.tx.send({ t: 'rh', f, h, m: this.matchId }); this.checkHash(f); }
     }
     const cs = this.snaps.get(this.confirmed); this.confirmedResult = !!(cs && cs.result);
     // prune: keep the confirmed snapshot (rollback base) and everything after it
@@ -16778,7 +16916,7 @@ DW.Renderer = class {
   }
 
   drawHistory(match) {
-    const g = this.g, L = DW.LAYOUT, h = match.fighters[0].input.history.slice(-12).reverse();
+    const g = this.g, L = DW.LAYOUT, h = match.fighters[match.training.net && this.uiRef && this.uiRef.owner || 0].input.history.slice(-12).reverse();
     // Update 21: the dedicated Super buttons are shown by name + the key that is really bound to them (P1 defaults: I = Level 1,
     // O = Level 3; P2: Num 5 / Num 6) instead of a bare ¹ / ³. A Super done with the H+S chord still shows the buttons pressed.
     const km = this.uiRef && this.uiRef.keymap && this.uiRef.keymap.p1, key = (a) => { const c = km && km[a] && km[a][0]; return c ? ' [' + DW.keyLabel(c) + ']' : ''; };
@@ -17124,7 +17262,7 @@ DW.Renderer = class {
         if (f.msTrue && this.drawShardHud) this.drawShardHud(f, match, i === 0 ? bx + bs + 6 : bx - 6, by, i === 0 ? 1 : -1);   // UU2 3B: her mirror shards
       }
       g.fillStyle = '#8a7a80'; g.font = '11px system-ui, sans-serif';
-      const tag = match.mode === 'versus' ? '' : i === 1 ? ' · DUMMY' : '';
+      const tag = match.mode === 'versus' || match.training.net ? '' : i === 1 ? ' · DUMMY' : '';
       g.fillText(`${f.char.kanji}${tag}`, i === 0 ? x : x + barW, y + barH + 19);
       this.drawBreakGauge(f, i, x, y + barH + 3, barW);
       const streak = this.streaks?.[i] || 0;
@@ -24380,6 +24518,8 @@ DW.Controls = class {
     { const md = this.layoutData.morph; if (md) { const r = md.r * this.scale * k, [x, y] = pos(md, r); Object.assign(this.morphBtn, { r, x, y }); } }   // UU4: Morph is editable — its saved place and size (kept for every fighter)
     this.toolbar = this.mode === 'training'
       ? [{ id: 'reset', label: '↺ RESET', x: 8, w: 84 }, { id: 'dummy', label: 'DUMMY', x: 96, w: 128 }, { id: 'meter', label: '∞ METER', x: 228, w: 104 }, { id: 'history', label: 'INPUTS', x: 336, w: 66 }]   // Update 11: ∞ METER here; BOXES moved to the pause menu
+      : this.mode === 'nettraining'   // UU15: online training — RESET is shared, the rest is only on this screen
+      ? [{ id: 'reset', label: '↺ RESET', x: 8, w: 92 }, { id: 'boxes', label: 'BOXES', x: 104, w: 84 }, { id: 'frames', label: 'FRAME DATA', x: 192, w: 108 }, { id: 'history', label: 'INPUTS', x: 304, w: 78 }]
       : this.mode === 'watch'
       ? [{ id: 'wspeed', label: 'SPEED', x: 6, w: 84 }, { id: 'boxes', label: 'BOXES', x: 94, w: 86 }, { id: 'wloop', label: 'LOOP', x: 184, w: 80 }, { id: 'wrand', label: 'RANDOM', x: 268, w: 96 }, { id: 'wskip', label: 'SKIP INTRO', x: 368, w: 86 }, { id: 'restart', label: '↺ RESTART', x: 458, w: 76 }]   // Update 21: RANDOM next to LOOP, SKIP INTRO   // Update 15+: CPU vs CPU
       : this.mode === 'trial'
@@ -24702,9 +24842,10 @@ DW.Controls = class {
     return f;
   }
 
+  localReadoutFlags() { const V = this.localReadout || {}; return { damage: !!V.damage, scaling: !!V.scaling, frames: !!V.frames }; }   // UU15: online training — what THIS player switched on
   drawTrainingReadout(g, match) {
-    const flags = match.training.readout, t = match.lastTrainingAttack, L = DW.LAYOUT;
-    if (!flags || !t || !Object.values(flags).some(Boolean)) return;
+    const flags = match.training.net ? this.localReadoutFlags() : match.training.readout, t = match.lastTrainingAttack, L = DW.LAYOUT;
+    this.readoutBox = null; if (!flags || !t || !Object.values(flags).some(Boolean)) return;
     const signed = n => n > 0 ? '+'+n : String(n);
     const pct = x => Math.round(x * 100);
     const lines = [`P${t.attacker+1} · ${t.name} · ${t.result}`];
@@ -24724,7 +24865,8 @@ DW.Controls = class {
     g.font = `${L.mobileWide ? 14 : 12}px ui-monospace, monospace`;
     g.textAlign = 'center';
     const w = Math.min(L.W-16, Math.max(...lines.map(line=>g.measureText(line).width))+24);
-    const bottom = L.arenaBottom-8, lh = L.mobileWide ? 17 : 15, top = bottom-lines.length*lh-7;
+    const bottom = L.arenaBottom-(match.training.net && L.W < 900 ? 28 : 8), lh = L.mobileWide ? 17 : 15, top = bottom-lines.length*lh-7;
+    this.readoutBox = [(L.W-w)/2, top, (L.W+w)/2];   // UU15: the online YOU tag keeps off it
     g.fillStyle = '#16101eea'; g.fillRect((L.W-w)/2,top,w,bottom-top);
     g.strokeStyle = '#705474'; g.strokeRect((L.W-w)/2,top,w,bottom-top);
     for(let i=0;i<lines.length;i++){
@@ -24745,7 +24887,7 @@ DW.Controls = class {
     g.font = 'bold 12px system-ui, sans-serif'; g.textAlign = 'center';
     for (const t of this.toolbar) {
       if (t.id === 'tmode') t.w = this.morphOn && this.morphOverBar && !this.hideTouch ? Math.min(220, Math.floor(this.morphBtn.x - this.morphBtn.r - 8 - t.x)) : 220;   // UU9: the trial's mode button makes room for MORPH above LV3
-      const on = (t.id === 'boxes' && this.renderer.showBoxes) || (t.id === 'wloop' && this.watchLoop) || (t.id === 'wrand' && this.watchRandom) || (t.id === 'wskip' && match.roundState === 'intro' && match.round === 1 && match.stateTimer > 91) || (t.id === 'wspeed' && (this.watchSpeed || 1) !== 1) || (t.id === 'history' && this.renderer.showHistory) || (t.id === 'meter' && match.training && match.training.infiniteMeter);
+      const on = (t.id === 'boxes' && (this.renderer.showBoxes || (this.mode === 'nettraining' && this.renderer.showHitboxes && this.renderer.showHurtboxes))) || (t.id === 'frames' && this.localReadout && this.localReadout.frames) || (t.id === 'wloop' && this.watchLoop) || (t.id === 'wrand' && this.watchRandom) || (t.id === 'wskip' && match.roundState === 'intro' && match.round === 1 && match.stateTimer > 91) || (t.id === 'wspeed' && (this.watchSpeed || 1) !== 1) || (t.id === 'history' && this.renderer.showHistory) || (t.id === 'meter' && match.training && match.training.infiniteMeter);
       g.fillStyle = on ? '#5a1a20' : '#1a1418'; g.fillRect(t.x, top + 6, t.w, 26);
       g.strokeStyle = '#5a1a20'; g.lineWidth = 1; g.strokeRect(t.x + 0.5, top + 6.5, t.w - 1, 25);
       if (t.id === 'tmode') { g.fillStyle = this.trialMode === 'modern' ? '#3a2a10' : '#1f2a3a'; g.fillRect(t.x + 1, top + 7, t.w - 2, 24); g.strokeStyle = '#ffd27a'; g.strokeRect(t.x + 0.5, top + 6.5, t.w - 1, 25); }
@@ -24753,7 +24895,7 @@ DW.Controls = class {
       const mOn = !!(match.training && match.training.infiniteMeter); if (t.id === 'meter') g.fillStyle = mOn ? '#ffd27a' : '#9a8c90';
       g.fillText(t.id === 'wspeed' ? 'SPEED: ' + (this.watchSpeed || 1) + '×' : t.id === 'wloop' ? 'LOOP: ' + (this.watchLoop ? 'ON' : 'OFF') : t.id === 'wrand' ? 'RANDOM: ' + (this.watchRandom ? 'ON' : 'OFF') : t.id === 'wskip' ? (match.roundState === 'intro' && match.round === 1 && match.stateTimer > 91 ? 'SKIP INTRO ▶▶' : 'SKIP INTRO') : t.id === 'boxes' && this.mode === 'watch' ? 'BOXES: ' + (this.renderer.showBoxes ? 'ON' : 'OFF') : t.id === 'meter' ? '∞ METER: ' + (mOn ? 'ON' : 'OFF') : t.id === 'dummy' ? 'DUMMY: ' + (this.dummyLabel || '') : t.id === 'tmode' ? (t.w < 160 ? '' : 'MODE: ') + (this.trialMode === 'modern' ? 'SIMPLE' : 'TRADITIONAL') + ' ⇄' : t.label, t.x + t.w / 2, top + 23);
     }
-    if (this.mode === 'training') this.drawTrainingReadout(g,match);
+    if (this.mode === 'training' || (this.mode === 'nettraining' && match.training.net)) this.drawTrainingReadout(g,match);
     if (this.mode === 'tutorial' || this.mode === 'trial') {
       const fi = match.lastFrameInfo;
       g.textAlign = 'left'; g.font = '11px ui-monospace, Menlo, monospace'; g.fillStyle = '#9a8c90';
@@ -28457,7 +28599,7 @@ DW.Game = class {
         if (s.picking === 0) { s.picking = 1; m.select(s); } else if (['local', 'versus'].includes(s.mode)) this.chooseStage(s.mode);
         else { DW.Sound.play('uiStart'); this.startFight(s.mode); } break;
       case 'movelist': this.mlFrom = 'menu'; this.ml = { char: s.chars[0] || 'ren', tab: 'normals', scheme: (s.schemes && s.schemes[0]) || 'traditional' }; this.scene = 'movelist'; m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;
-      case 'pmovelist': this.mlFrom = 'pause'; this.ml = { char: this.match.fighters[0].char.id, tab: 'normals', scheme: this.match.fighters[0].scheme || 'traditional' }; m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;
+      case 'pmovelist': this.mlFrom = 'pause'; { const me = this.match.fighters[this.mode === 'net' ? this.controls.owner || 0 : 0]; this.ml = { char: me.char.id, tab: 'normals', scheme: me.scheme || 'traditional' }; }   /* UU15: online, your own fighter also as P2 */ m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;
       case 'mlchar': this.ml.char = d.char; m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;
       case 'mlscheme': this.ml.scheme = d.scheme; m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;   // Update 13
       case 'mltab': this.ml.tab = d.tab; m.movelist(this.ml.char, this.ml.tab, this.ml.scheme); break;
@@ -28582,6 +28724,7 @@ DW.Game = class {
       case 'resetkeys': this.controls.keymap = JSON.parse(JSON.stringify(DW.DEFAULT_KEYS)); this.save('keymap', null); this.showBindings('Keys reset for both players.'); break;
       case 'net': case 'nethost': case 'netjoin': case 'netjoingo': case 'netleave': case 'npick': case 'npickrandom': case 'ncolor': case 'nscheme':
       case 'nready': case 'netrematch': case 'netresume': case 'netstagechange': case 'netstagevote':
+      case 'netmode': case 'netchoose': case 'netswitch': case 'netswcancel': case 'netswyes': case 'netswno': case 'netstagepick': case 'netstageok': case 'netstageundo': case 'ntwant': case 'ntreset': case 'ntset': case 'ntview':   // UU15: the online room
       case 'online': case 'onlinecreate': case 'onlinejoin': case 'onlinecopy': case 'onlinecopylink': case 'onlineshare': case 'onlineresume': case 'onlineinvite': this.netAction(act, d); break;
       // Unified 3 — TUTORIAL: the Beginner track is Codex #10's learning flow (Stages r15); the Advanced track and the
       // Character Guides run in Claude CP9's lesson engine (Stages r16, r17). From a lesson's pause menu, LESSON LIST goes
@@ -28715,7 +28858,7 @@ DW.Game = class {
     if (this.scene === 'arcaderesume') { this.action('menu'); return; }   // UU5 §7
     if (this.scene === 'arcade') { s.mode = 'arcade'; s.picking = 0; this.scene = 'select'; m.select(s); return; }   // Unified: towers → fighter select → main menu
     if (this.scene === 'arcadeladder') { this.arcade = null; this.scene = 'arcade'; m.arcadeTowers(this.arcadeInfo()); return; }
-    if (this.scene === 'fight' && this.mlFrom === 'pause') { this.mlFrom = null; this.mode === 'net' ? m.netPause() : m.pause(this.mode, this.pauseInfo()); return; }
+    if (this.scene === 'fight' && this.mlFrom === 'pause') { this.mlFrom = null; this.mode === 'net' ? this.netMenu() : m.pause(this.mode, this.pauseInfo()); return; }
     if (this.net) { this.netAction('netleave', {}); return; }
     this.scene = 'menu'; m.main();
   }
@@ -28743,14 +28886,14 @@ DW.Game = class {
     if (this.demoReturn && this.demo) { this.endComboDemo(); return; }   // Claude CP5: Pause during a Move List demo = back to the list
     if (this.scene !== 'fight') return;
     if (this.mode === 'learning') { if (!this.paused) this.learnAction('learnpause',{}); return; }
-    if (this.mode === 'net') { if (!this.resultsShown && !this.netOverlay) { this.netMenuOpen = true; this.controls.releaseAll(); this.menus.netPause(); } return; }   // a Wi-Fi match can't be frozen by one phone
+    if (this.mode === 'net') { if (!this.resultsShown && !this.netOverlay) { this.netMenuOpen = true; this.controls.releaseAll(); this.mlFrom = null; this.netMenu(); this.netPromptUI(); } return; }   // a Wi-Fi match can't be frozen by one phone
     this.paused = true; this.mlFrom = null; this.controls.releaseAll(); this.menus.pause(this.mode, this.pauseInfo()); }
 
   command(c) {
     if (this.scene !== 'fight' || this.fightEdit) return;   // UU4: nothing from the HUD / toolbar while the controls are being edited
     if (c === 'pause' && this.mode === 'learning') { if (!this.paused) this.learnAction('learnpause',{}); else if (this.learning.phase === 'paused') this.learnAction('learnresume',{}); return; }
     if (c === 'pause') { if (this.mode === 'net') { this.netMenuOpen ? this.netAction('netresume', {}) : this.pause(); return; } this.paused ? this.action('resume', {}) : this.pause(); return; }
-    if (this.mode === 'net') return;
+    if (this.mode === 'net') { this.netCommand(c); return; }   // UU15: online training's toolbar
     if (this.mode === 'watch') {   // CPU vs CPU toolbar / keys
       if (c === 'wspeed') { const L = [0.5, 1, 2, 4]; this.watchSpeed = this.controls.watchSpeed = L[(L.indexOf(this.watchSpeed || 1) + 1) % L.length]; }
       else if (c === 'boxes') this.renderer.showBoxes = !this.renderer.showBoxes;
@@ -28918,6 +29061,7 @@ DW.Game = class {
     if (this.scene === 'fight' && !this.paused && this.mode === 'trial') {
       const c = { KeyR: 'reset', KeyN: 'tnext', KeyB: 'tprev', KeyV: 'tdemo' }[code]; if (c) this.command(c);
     }
+    if (this.netTraining() && !this.netMenuOpen) { const c = { KeyR: 'reset', KeyH: 'boxes', KeyY: 'history', KeyF: 'frames' }[code]; if (c) this.command(c); return; }   // UU15
     if (this.scene === 'fight' && !this.paused && this.mode === 'training') {
       const c = { KeyR: 'reset', KeyH: 'boxes', KeyT: 'dummy', KeyY: 'history', KeyM: 'meter' }[code]; if (c) this.command(c);
     }
@@ -29021,6 +29165,7 @@ DW.Game = class {
     if (this.demo && !this.demo.tutorial) this.drawDemoBanner();
     if (this.scene === 'fight' && this.mode === 'net') this.drawNetHud();
     DW.Warm.tick(this);   // Update 13: slow first times, done ahead
+    if (this.net) this.netPromptUI();   // UU15
     this.updateFateUI();   // Update 16+: CHOOSE THEIR FATE buttons (Poisoned Spring)
     this.updateTutContinue();   // Update 17: tutorial CONTINUE button
     if (!showUI) { const g = this.renderer.g; g.fillStyle = 'rgba(5,4,7,0.72)'; g.fillRect(0, 0, DW.LAYOUT.W, DW.LAYOUT.H); }
@@ -29541,25 +29686,19 @@ Object.assign(DW.Game.prototype, {
         if (act === 'ncolor') p.color = +d.idx;
         if (act === 'nscheme') { p.scheme = d.scheme; this.settings.schemeP1 = d.scheme; this.save('settings', this.settings); }
         this.netFixMyColor();
-        n.client.send({ t: 'pick', p });
+        n.note = ''; n.client.send({ t: 'pick', p, seq: n.seq });
         if (act === 'npick' || act === 'ncolor') this.save('netPick', { char: p.char, color: p.color });   // (a RANDOM pick is not remembered)
         this.netLobbyView(); this.netMaybeStart();
         break;
       }
       case 'netstagechange':
-        if (!n || !n.peerOn || !this.resultsShown || n.kind !== 'online') break;
-        if (n.role === 'host') this.netOpenStage();
-        else n.client.send({ t: 'stageRequest', match: n.session.opts.id });
+        if (this.netOnline()) this.netChoose('stage');   // UU15: a choice like the others — both have to be ready
         break;
-      case 'netstagevote':
-        if (!n || !n.stagePick || n.stagePick.votes[n.me] || !(d.stage === 'random' || DW.STAGES.some(s => s.id === d.stage))) break;   // Unified 6: RANDOM vote
-        n.stagePick.votes[n.me] = d.stage;
-        this.netSendStageVote();
-        this.menus.stageVote(n.stagePick);
-        this.netResolveStage();
-        break;
-      case 'netrematch': if (n) { n.picks.forEach(p => { if (p) p.ready = false; }); this.netEnterLobby(); } break;
-      case 'netresume': this.netMenuOpen = false; this.controls.releaseAll(); m.hide(); break;
+      case 'netstagevote': this.netStageTap('netstageok', d.stage); break;   // UU15: select + confirm in one
+      case 'netrematch': if (this.netOnline()) this.netChoose('change'); else if (n) {   // (Wi-Fi)
+        n.picks.forEach(p => { if (p) p.ready = false; }); this.netEnterLobby(); } break;
+      case 'netresume': this.netMenuOpen = false; this.controls.releaseAll(); m.hide(); this.netPromptUI(); break;
+      default: this.netRoomAction(act, d || {});   // Unified Update 15: src/net/netroom.js
     }
   },
 
@@ -29573,11 +29712,13 @@ Object.assign(DW.Game.prototype, {
   // ---------------------------------------------------------------- connection
   netOpen(role, code, kind = 'wifi', token = '', roomId = '', inviteKey = '') {
     if (this.net) this.netClose();
+    this.netReload = !!token && role === 'host';   // UU15: the host is coming back from a page reload (its match is gone)
     const last = this.load('netPick') || {};
     const mine = { char: DW.CHARACTERS[last.char] ? last.char : 'ren', color: last.color || 0, scheme: this.settings.schemeP1 || 'traditional', ready: false };
     const online = kind === 'online';
     const n = this.net = { kind, role, me: role === 'host' ? 0 : 1, code: '', ips: [], port: location.port || 80, status: { text: online ? 'Connecting to the online server…' : 'Connecting to the game server…', level: 'warn' },
-      peerOn: false, picks: [null, null], session: null, everPaired: false, peerLostAt: 0 };
+      peerOn: false, picks: [null, null], session: null, everPaired: false, peerLostAt: 0,
+      mode: null, seq: 0, keep: null, note: '', choices: [null, null], sw: { mine: null, theirs: null }, train: null, view: {} };   // UU15: the online room (src/net/netroom.js)
     n.picks[n.me] = mine;
     const transport = { send: (o) => n.client.send(o) };
     // Update 16: ONLINE matches use rollback (both devices simulate; DW.NetRollback). Local Wi-Fi keeps the
@@ -29606,10 +29747,12 @@ Object.assign(DW.Game.prototype, {
       peer: (msg) => {
         if (msg.on) { n.peerOn = true; this.netPeerBack(); return; }
         n.peerOn = false; n.peerLostAt = performance.now();
+        n.choices[1 - n.me] = null; n.sw = { mine: null, theirs: null };   // UU15: nothing asked before a drop is agreed to after it
         if (msg.left) { if (online && role === 'host') { n.everPaired = false; this.netGone('Your opponent left the room. Your code still works — give it to someone else to play.', true); return; } this.netGone('Your opponent left the game.'); return; }
         n.status = { text: 'Opponent disconnected — waiting for them to reconnect…', level: 'bad' };
         if (this.scene === 'fight' && !this.resultsShown) { this.netOverlay = 'lost'; this.netMenuOpen = false; this.menus.netNotice('CONNECTION LOST', online ? 'Your opponent\'s connection dropped (or they refreshed the page). Waiting up to a minute for them to come back…' : 'Your opponent\'s phone dropped off the Wi‑Fi. Waiting for it to reconnect…', true); }
         else this.netRefresh();
+        this.netPromptUI();
       },
       closed: (msg) => { if (online) DW.onlineSeat.clear();
         this.netGone(online ? (msg && msg.why === 'expired' ? 'The room expired — the other player didn\'t come back.' : msg && msg.why === 'replaced' ? 'This room was opened in another tab.' : 'The player who created the room left.') : 'The host closed the game.'); },
@@ -29619,29 +29762,36 @@ Object.assign(DW.Game.prototype, {
   },
   netClose() {
     const n = this.net; if (!n) return;
-    this.net = null; n.client.close(); this.netOverlay = null; this.netMenuOpen = false; this.controls.owner = 0;
+    this.net = null; n.client.close(); this.netOverlay = null; this.netMenuOpen = false; this.netMenuKey = null; this.controls.owner = 0; this.netPromptUI();
+    this.renderer.showHitboxes = this.renderer.showHurtboxes = this.renderer.showHistory = false;
     if (this.mode === 'net') this.mode = null;
   },
   netGone(text, keepRoom) {
     const n = this.net; if (!n) return;
     n.peerOn = false; n.status = { text, level: 'bad' };
     if (keepRoom && this.scene !== 'fight') { this.scene = 'onlinehost'; this.menus.onlineHostWait(n); return; }   // online host: the room stays open for a new guest
-    if (['fight', 'netlobby', 'netstage'].includes(this.scene)) { this.netOverlay = 'gone'; this.menus.netNotice('MATCH ENDED', text, false); }
+    if (['fight', 'netlobby', 'netstage', 'netmode'].includes(this.scene)) { this.netOverlay = 'gone'; this.menus.netNotice('MATCH ENDED', text, false); }
     else this.netRefresh();
   },
   // opponent (re)connected: share picks; mid-fight, bring the guest's replica back in step
   netPeerBack() {
     const n = this.net; n.peerLostAt = 0;
     n.status = { text: 'Connected', level: 'good' };
-    n.client.send({ t: 'pick', p: n.picks[n.me] });
+    n.choices[1 - n.me] = null; n.sw = { mine: null, theirs: null };
+    n.client.send({ t: 'pick', p: n.picks[n.me], seq: n.seq });
+    if (this.netOnline()) {   // UU15: a new pair starts at MODE SELECT; otherwise the host says where the room is
+      if (!n.everPaired || ['onlinehost', 'onlinejoin'].includes(this.scene)) { const back = !n.everPaired && this.netReload; this.netReload = false; n.everPaired = true; if (n.role === 'host') this.netCommit('mode', { mode: null, why: back ? 'reload' : '' }); else this.netEnterMode(); return; }
+      if (n.role === 'host') this.netSync();
+    }
     if (this.scene === 'netstage') {
       if (n.role === 'host') n.client.send({ t: 'stageOpen', id: n.stagePick.id });
-      this.netSendStageVote(); this.netResolveStage(); return;
+      this.netSendStageVote(); this.menus.stageVote(n.stagePick); this.netResolveStage(); return;
     }
     if (this.scene === 'fight' && this.mode === 'net') {
       if (n.role === 'host') n.session.sendSnapshot(); else n.client.send({ t: 'hello' });
       if (this.netOverlay === 'lost') { this.netOverlay = null; this.menus.hide(); this.controls.releaseAll(); }
-      return;
+      if (this.netOnline() && this.resultsShown && n.choices[n.me]) this.netSendChoice();
+      this.netResultsUI(); return;
     }
     if (!n.everPaired || ['nethost', 'netjoin', 'onlinehost', 'onlinejoin'].includes(this.scene)) { n.everPaired = true; this.netEnterLobby(); }
     else this.netRefresh();
@@ -29654,53 +29804,52 @@ Object.assign(DW.Game.prototype, {
     else if (this.scene === 'netjoin') { const v = this.netJoinView || {}; v.status = n.status; this.menus.netJoin(v); }
     else if (this.scene === 'netlobby') this.netLobbyView();
     else if (this.scene === 'netstage') this.menus.stageVote(n.stagePick);
+    else if (this.scene === 'netmode') this.menus.netMode(n);
+    else if (this.scene === 'fight') this.netResultsUI();
   },
   netMessage(msg) {
     const n = this.net; if (!n) return;
-    if (msg.t === 'stageRequest') {
-      if (n.role === 'host' && this.resultsShown && n.session.opts && msg.match === n.session.opts.id) this.netOpenStage();
-      return;
-    }
+    if (this.netRoomMessage(msg)) return;   // UU15
     if (msg.t === 'stageOpen') {
-      if (n.role === 'guest' && Number.isSafeInteger(msg.id) && msg.id > (n.lastStageId || 0)) this.netShowStage(msg.id);
-      if (n.role === 'guest') this.netSendStageVote();
+      if (n.role === 'guest' && Number.isSafeInteger(msg.id) && msg.id > (n.lastStageId || 0) && msg.id >= (n.seq || 0)) this.netShowStage(msg.id);
+      if (n.role === 'guest' && n.stagePick && n.stagePick.id === msg.id) this.netSendStageVote();
       return;
     }
     if (msg.t === 'stageVote') {
-      const pick = n.stagePick;
-      if (pick && pick.id === msg.id && (msg.stage === 'random' || DW.STAGES.some(s => s.id === msg.stage)) && !pick.votes[1 - n.me]) {
-        pick.votes[1 - n.me] = msg.stage;
-        this.menus.stageVote(pick);
-        this.netResolveStage();
+      const pick = n.stagePick, ok = (v) => v === 'random' || DW.STAGES.some(s => s.id === v), o = 1 - n.me;   // UU15: every change of the selection is sent; .ok = confirmed
+      if (pick && pick.id === msg.id && !pick.chosen && msg.k > (pick.seen || 0)) {
+        pick.seen = msg.k; pick.sel[o] = ok(msg.sel) ? msg.sel : null; pick.votes[o] = msg.ok && pick.sel[o] ? pick.sel[o] : undefined;
+        this.menus.stageVote(pick); this.netResolveStage();
       }
       return;
     }
     if (msg.t === 'stageChosen') {
       const pick = n.stagePick;
       if (n.role === 'guest' && pick && pick.id === msg.id && DW.STAGES.some(s => s.id === msg.stage)) {
-        pick.chosen = msg.stage; this.menus.stageVote(pick);
+        if (Array.isArray(msg.votes)) pick.votes = msg.votes.slice(0, 2);
+        pick.randomFrom = !!msg.rnd; pick.chosen = msg.stage; this.menus.stageVote(pick);
       }
       return;
     }
     if (msg.t === 'pick') {
+      if (!msg.p || !DW.CHARACTERS[msg.p.char]) return;
+      if (this.netOnline() && n.role === 'host' && msg.seq !== n.seq) msg.p.ready = false;   // UU15: a READY from a character select that is over
       n.picks[1 - n.me] = msg.p;
-      if (this.netFixMyColor()) n.client.send({ t: 'pick', p: n.picks[n.me] });
+      if (this.netFixMyColor()) n.client.send({ t: 'pick', p: n.picks[n.me], seq: n.seq });
       if (this.scene === 'netlobby') { this.netLobbyView(); this.netMaybeStart(); }
       return;
     }
     // Update 14: the host reloaded the page mid-fight (its match is gone): both players go back to character select
-    if (msg.t === 'hello' && n.role === 'host' && !(this.scene === 'fight' && this.mode === 'net')) { n.client.send({ t: 'tolobby' }); return; }
+    if (msg.t === 'hello' && n.role === 'host' && !(this.scene === 'fight' && this.mode === 'net')) { if (this.netOnline()) this.netSync(); else n.client.send({ t: 'tolobby' }); return; }
     if (msg.t === 'tolobby' && n.role === 'guest') { if (this.scene === 'fight') { n.session.match = null; n.status = { text: 'The host reloaded the page — pick your fighter again.', level: 'warn' }; this.netEnterLobby(); } return; }
     n.session.onMessage(msg);   // 'i' / 'resync' / 'hello' at the host; 'f' / 'start' / 'snap' at the guest
   },
 
   // ---------------------------------------------------------------- shared character select
   netEnterLobby() {
-    this.netOverlay = null; this.netMenuOpen = false; this.resultsShown = false; this.paused = false;
-    if (this.mode === 'net') this.mode = null;
-    if (this.scene === 'fight') this.attract();
+    this.netLeaveMatch();
     this.scene = 'netlobby'; this.rzTaps = [0, 0]; this.netLobbyView();
-    this.net.client.send({ t: 'pick', p: this.net.picks[this.net.me] });
+    this.net.client.send({ t: 'pick', p: this.net.picks[this.net.me], seq: this.net.seq });
   },
   netLobbyView() { if (this.net && this.scene === 'netlobby') { this.menus.netLobby(this.net); if (this.menus.secretRevealNext) { this.menus.secretRevealNext = false; this.menus.secretReveal(this.net.me); } } },
   // existing colour rule: the same character on both sides never looks identical (P2 moves to a free colour)
@@ -29712,32 +29861,33 @@ Object.assign(DW.Game.prototype, {
   netMaybeStart() {
     const n = this.net; if (!n || n.role !== 'host' || !n.peerOn) return;
     const [a, b] = n.picks; if (!a || !b || !a.ready || !b.ready) return;
-    if (n.kind === 'online') { this.netOpenStage(); return; }
+    if (n.kind === 'online') { if (this.scene !== 'netlobby') return; if (n.mode === 'training' && n.keep) this.netLaunch(n.keep); else this.netOpenStage(); return; }   // UU15: a fighter change in training keeps the stage
     this.netLaunch(this.pickStage());
   },
   netOpenStage() {
     const n = this.net;
     if (this.scene === 'netstage' || !n.peerOn) return;
-    this.netShowStage(Math.max(Date.now(), (n.lastStageId || 0) + 1));
+    this.netShowStage(this.netSeq());
     n.client.send({ t: 'stageOpen', id: n.stagePick.id });
   },
   netShowStage(id) {
     const n = this.net;
-    n.lastStageId = id;
-    n.stagePick = { id, net: true, votes: [], me: n.me };
+    this.netKeepTraining(); this.netLeaveMatch();
+    n.lastStageId = n.seq = id; this.netClearAsks();
+    n.stagePick = { id, net: true, votes: [], sel: [null, null], me: n.me };   // UU15: sel = what each player has selected, votes = confirmed
     this.scene = 'netstage'; this.controls.enabled = false;
     this.menus.stageVote(n.stagePick);
   },
   netSendStageVote() {
     const n = this.net, pick = n.stagePick;
-    if (pick && pick.votes[n.me]) n.client.send({ t: 'stageVote', id: pick.id, stage: pick.votes[n.me] });
+    if (pick && pick.sel[n.me]) n.client.send({ t: 'stageVote', id: pick.id, sel: pick.sel[n.me], ok: !!pick.votes[n.me], k: this.netK() });
   },
   netResolveStage() {
     const n = this.net, pick = n.stagePick;
     if (n.role !== 'host' || !n.peerOn || !pick.votes[0] || !pick.votes[1]) return;
     if (!pick.chosen) pick.chosen = pick.votes[Math.floor(Math.random() * 2)];
     if (pick.chosen === 'random') { pick.randomFrom = true; pick.chosen = DW.STAGES[Math.floor(Math.random() * DW.STAGES.length)].id; }   // Unified 6: the host draws RANDOM; both clients get a real stage id
-    n.client.send({ t: 'stageChosen', id: pick.id, stage: pick.chosen });
+    n.client.send({ t: 'stageChosen', id: pick.id, stage: pick.chosen, votes: pick.votes, rnd: !!pick.randomFrom });
     this.menus.stageVote(pick);
     clearTimeout(pick.timer);
     pick.timer = setTimeout(() => {
@@ -29751,7 +29901,8 @@ Object.assign(DW.Game.prototype, {
     for (const p of [a, b]) if (p.random) p.color = Math.floor(Math.random() * DW.colorCount(DW.CHARACTERS[p.char]));
     const colors = [a.color, b.color];
     if (a.char === b.char && colors[0] === colors[1]) colors[1] = (colors[0] + 1) % DW.colorCount(DW.CHARACTERS[b.char]);
-    const opts = { p1: a.char, p2: b.char, schemes: [a.scheme, b.scheme], colors, id: Date.now(), stage };   // Update 16: the host's stage goes to both players
+    const opts = { p1: a.char, p2: b.char, schemes: [a.scheme, b.scheme], colors, id: n.kind === 'online' ? this.netSeq() : Date.now(), stage };   // Update 16: the host's stage goes to both players
+    if (n.kind === 'online') { opts.mode = n.mode === 'training' ? 'training' : 'versus'; if (n.mode === 'training') opts.train = n.train; }   // UU15
     const match = this.netStartMatch(opts);
     n.session.start(match, opts);
   },
@@ -29759,16 +29910,20 @@ Object.assign(DW.Game.prototype, {
     const n = this.net;
     if (this.streakRoom !== n) { this.streakKind = null; this.streakRoom = n; }
     this.streakMode(n.kind);
+    const training = n.kind === 'online' && opts.mode === 'training'; if (training) this.renderer.streaks = null;   // (no wins to count; the streak itself is kept for the next versus match)
+    if (n.kind === 'online') { n.seq = opts.id; n.mode = training ? 'training' : 'versus'; n.keep = null; this.netClearAsks(); }
     n.stagePick = null;
     n.picks.forEach(p => { if (p) p.ready = false; });
     this.mode = 'net';
-    this.match = new DW.Match({ mode: 'versus', p1: opts.p1, p2: opts.p2, schemes: opts.schemes, colors: opts.colors, matchIntro: 340, stage: opts.stage, pacing: DW.Pacing.ONLINE });   // DBFZ Overhaul Test: the fixed online ruleset
-    this.inputs = [null, null];
-    this.controls.setMode('versus', false); this.controls.enabled = true; this.controls.owner = n.me;
+    this.match = training ? new DW.Match({ mode: 'training', p1: opts.p1, p2: opts.p2, schemes: opts.schemes, colors: opts.colors, stage: opts.stage, pacing: DW.Pacing.ONLINE, training: DW.NetTraining.options(opts.train) })   // the same fighters, pacing and rules as an online fight
+      : new DW.Match({ mode: 'versus', p1: opts.p1, p2: opts.p2, schemes: opts.schemes, colors: opts.colors, matchIntro: 340, stage: opts.stage, pacing: DW.Pacing.ONLINE });   // DBFZ Overhaul Test: the fixed online ruleset
+    if (training) DW.NetTraining.begin(this.match);
+    this.inputs = [null, null]; this.netMenuT = 0; this.mlFrom = null;
+    this.controls.setMode(training ? 'nettraining' : 'versus', false); this.controls.enabled = true; this.controls.owner = n.me;
     this.fx.clear(); this.renderer.showBoxes = false; this.renderer.showHistory = false; this.renderer.tutorial = null; this.renderer.trial = null; this.renderer.arenaOverlay = null;
     this.stats = { best: [{ hits: 0, damage: 0 }, { hits: 0, damage: 0 }], ss: [0, 0], sup: [0, 0] };
     this.scene = 'fight'; this.paused = false; this.resultsShown = false; this.demo = null; this.compare = null; this.dummy = null;
-    this.netOverlay = null; this.netMenuOpen = false;
+    this.netOverlay = null; this.netMenuOpen = false; this.netApplyView();
     this.controls.releaseAll(); this.menus.hide();
     DW.Voice.matchStart(); this.music(this.stageMusic(this.match.stage));
     return this.match;
@@ -29787,7 +29942,7 @@ Object.assign(DW.Game.prototype, {
     if (n.session.rollback) { n.session.rtt = n.client.rtt || 0; ev = n.session.tick(local); if (n.session.match) this.match = n.session.match; if (!this.match) return; }
     else if (n.role === 'host') ev = n.session.step(local) || [];
     else { n.session.sendInput(local); ev = n.session.pump(); if (n.session.match) this.match = n.session.match; }
-    const m = this.match;
+    const m = this.match; if (m.training.net) this.netTrainTick(ev);
     this.fx.ingest(ev, m); this.fx.continuous(m); this.fx.tick();
     DW.Voice.ingest(ev, m);
     for (const e of ev) {
@@ -29800,9 +29955,9 @@ Object.assign(DW.Game.prototype, {
       this.recordStreak(m, n.session.rollback ? n.session.snaps.get(n.session.confirmed)?.result : m.result);
       this.resultsShown = true; this.netMenuOpen = false;
       setTimeout(() => {
-        if (this.mode !== 'net' || this.scene !== 'fight' || this.netOverlay) return;
+        if (this.mode !== 'net' || this.scene !== 'fight' || this.netOverlay || !this.resultsShown || this.net !== n || !this.match.result) return;
         const label = n.me === 0 ? ['YOU', 'OPPONENT'] : ['OPPONENT', 'YOU'];
-        this.menus.results({ net: true, changeStage: n.kind === 'online', chars: m.fighters.map(f => f.msTrue || f.char.id), colors: m.fighters.map(f => f.colorIndex), winner: m.result.winner, wins: m.result.wins,
+        this.menus.results({ net: true, room: n.kind === 'online' ? n : null, changeStage: n.kind === 'online', chars: m.fighters.map(f => f.msTrue || f.char.id), colors: m.fighters.map(f => f.colorIndex), winner: m.result.winner, wins: m.result.wins,
           names: m.fighters.map(DW.identityName), label, best: this.stats.best, ss: this.stats.ss, sup: this.stats.sup });
       }, 600);
     }
@@ -29818,7 +29973,8 @@ Object.assign(DW.Game.prototype, {
     // "YOU" tag under this phone's fighter
     const f = m.fighters[n.me];
     if (f && !m.cinematic && !m.finish && !m.fate) {   // Unified 7: not during a finisher (the fighter may be drawn elsewhere — e.g. on the coaster)
-      const x = DW.clamp(r.sx(f.x), 30, L.W - 30), y = Math.min(r.sy(f.y) + 18, L.arenaBottom - 8);
+      let x = DW.clamp(r.sx(f.x), 30, L.W - 30), y = Math.min(r.sy(f.y) + 18, L.arenaBottom - 8); const Q = m.training.net && this.controls.readoutBox;
+      if (Q && y + 6 > Q[1] && x + 24 > Q[0] && x - 24 < Q[2]) y = Q[1] - 8;   // UU15: never over the frame data
       g.font = 'bold 12px system-ui'; g.textAlign = 'center';
       g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(x - 22, y - 12, 44, 16);
       g.fillStyle = f.pal ? f.pal.aura : '#ffd27a'; g.fillText('▲ YOU', x, y);
@@ -29826,11 +29982,11 @@ Object.assign(DW.Game.prototype, {
     // connection indicator (bottom-left of the arena)
     const q = n.client.quality(), col = { good: '#5fd38a', ok: '#ffd27a', bad: '#e0464e', down: '#e0464e' }[q];
     const ri = n.session.rollback ? n.session.info() : null;
-    const txt = q === 'down' ? 'NO LINK' : `${n.kind === 'online' ? 'Online' : 'Wi‑Fi'} ${Math.round(n.client.rtt)} ms` + (ri ? ` · ROLLBACK ${ri.rb}f · DELAY ${ri.delay}f` : '') + (DW.netSim && DW.netSim.lag ? ` · TEST LAG +${DW.netSim.lag}ms` : '');
+    const txt = q === 'down' ? 'NO LINK' : `${n.kind === 'online' ? 'Online' : 'Wi‑Fi'} ${Math.round(n.client.rtt)} ms` + (ri && !(m.training.net && !DW.LAYOUT.mobileWide && L.W < 600) ? ` · ROLLBACK ${ri.rb}f · DELAY ${ri.delay}f` : '') + (DW.netSim && DW.netSim.lag ? ` · TEST LAG +${DW.netSim.lag}ms` : '');
     g.font = '11px system-ui'; g.textAlign = 'left';
-    g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(6, L.arenaBottom - 20, g.measureText(txt).width + 26, 16);
+    g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(6, L.arenaBottom - 20, g.measureText(txt).width + (m.training.net ? 92 : 26), 16);
     g.fillStyle = col; g.beginPath(); g.arc(14, L.arenaBottom - 12, 4, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#e9e3d6'; g.fillText(txt + ` · P${n.me + 1}`, 22, L.arenaBottom - 8);
+    g.fillStyle = '#e9e3d6'; g.fillText(txt + ` · P${n.me + 1}${m.training.net ? ' · TRAINING' : ''}`, 22, L.arenaBottom - 8);
     // brief hiccup: the match is held (host) or catching up (guest) — never a frozen screen without explanation
     if (this.netStalled()) {
       g.fillStyle = 'rgba(5,4,7,0.6)'; g.fillRect(0, L.arenaTop + 160, L.W, 70);
@@ -29841,6 +29997,352 @@ Object.assign(DW.Game.prototype, {
     g.restore();
   },
 });
+
+</script>
+<script>/* src/net/netroom.js */
+// DARK WAR — ONLINE ROOM FLOW (Unified Update 15). One room, one code, two modes:
+//   MODE SELECT → character select → stage voting → fight (VERSUS) or training (TRAINING) → … without ever leaving the room.
+//
+// Who decides: the room's host commits every move of the room ("go"), each with a new, higher step number (n.seq; a match's id and a stage
+// vote's id are steps too). Everything a player asks for names the step it was asked in. So a late, repeated or simultaneous message can
+// never move the room twice: it belongs to a step that is over and is ignored. After a dropped connection the host simply says where the
+// room is now (netSync) and the other side goes there.
+// LOCAL WI-FI keeps its old, simpler flow (src/net/netgame.js).
+var DW = (globalThis.DW = globalThis.DW || {});
+
+Object.assign(DW.Game.prototype, {
+  netOnline() { return !!this.net && this.net.kind === 'online'; },
+  netTraining() { return this.mode === 'net' && this.scene === 'fight' && !!this.match && !!this.match.training.net; },
+  netSeq() { const n = this.net; return (n.seq = Math.max(Date.now(), (n.seq || 0) + 1)); },
+  netK() { const n = this.net; return (n.k = Math.max(Date.now(), (n.k || 0) + 1)); },   // numbers my messages; keeps rising after a page reload too
+  netInMatch() { return this.mode === 'net' && this.scene === 'fight'; },
+
+  // ---------------------------------------------------------------- actions of the new buttons
+  netRoomAction(act, d) {
+    const n = this.net; if (!n || !this.netOnline()) return;
+    switch (act) {
+      case 'netmode': if (n.role === 'host' && n.peerOn && this.scene === 'netmode' && (d.mode === 'versus' || d.mode === 'training')) this.netCommit('lobby', { mode: d.mode }); break;
+      case 'netchoose': this.netChoose(d.c || null); break;
+      case 'netswitch': this.netSwAsk(); break;
+      case 'netswcancel': this.netSwCancel(); break;
+      case 'netswyes': this.netSwAnswer(true); break;
+      case 'netswno': this.netSwAnswer(false); break;
+      case 'netstagepick': case 'netstageok': case 'netstageundo': this.netStageTap(act, d.stage); break;
+      // --- training
+      case 'ntwant': this.netWant(d.w); break;
+      case 'ntreset': this.netTrainReset(+d.v); break;
+      case 'ntset': if (this.netTraining() && n.role === 'host') n.session.command(DW.NetTraining.code(d.op, +d.who || 0, +d.v || 0)); break;
+      case 'ntview': this.netView(d.k); if (this.netMenuOpen) this.netMenu(); break;
+    }
+  },
+
+  // ---------------------------------------------------------------- the host moves the room
+  netCommit(at, o = {}) {
+    const n = this.net; if (!n || n.role !== 'host' || !this.netOnline()) return;
+    this.netKeepTraining();
+    const go = { t: 'go', seq: this.netSeq(), at, mode: o.mode !== undefined ? o.mode : n.mode, keep: o.keep || null, by: o.by === undefined ? null : o.by, why: o.why || '' };
+    n.client.send(go); this.netGo(go);
+  },
+  // both sides: go there. Nothing of the step before survives (requests, choices, votes, READY)
+  netGo(go) {
+    const n = this.net; this.netKeepTraining();
+    Object.assign(n, { seq: go.seq, mode: go.mode, keep: go.keep, stagePick: null, note: this.netWhy(go) });
+    this.netClearAsks(); n.picks.forEach(p => { if (p) p.ready = false; });
+    if (go.at === 'mode') this.netEnterMode(); else this.netEnterLobby();
+  },
+  netWhy(go) {
+    const n = this.net, me = go.by === n.me, who = me ? 'You' : 'Your opponent', M = String(go.mode || '').toUpperCase();
+    return go.why === 'change' ? `${who} chose CHANGE FIGHTER — pick again, or keep your fighter.` : go.why === 'switch' ? `Switched to ${M} — pick your fighters.`
+      : go.why === 'reload' ? 'The host reloaded the page — starting again from mode select.' : '';
+  },
+  netKeepTraining() { const n = this.net; if (n && this.netInMatch() && this.match && this.match.training.net) n.train = DW.NetTraining.settings(this.match); },
+  netClearAsks() { const n = this.net; n.choices = [null, null]; n.sw = { mine: null, theirs: null }; this.netPromptUI(); },
+  // where the room is now — after either side (re)connected
+  netSync() {
+    const n = this.net; if (!n || n.role !== 'host') return;
+    const at = { netmode: 'mode', netlobby: 'lobby', netstage: 'stage', fight: 'fight' }[this.scene]; if (!at) return;
+    n.client.send({ t: 'go', sync: true, seq: n.seq, at, mode: n.mode, keep: n.keep || null, why: '' });
+  },
+  netEnterMode() { this.netLeaveMatch(); this.scene = 'netmode'; this.menus.netMode(this.net); },
+  netLeaveMatch() { this.netOverlay = null; this.netMenuOpen = false; this.mlFrom = null; this.resultsShown = false; this.paused = false; if (this.mode === 'net') this.mode = null; if (this.scene === 'fight') this.attract(); },
+
+  // ---------------------------------------------------------------- messages. true = handled here
+  netRoomMessage(msg) {
+    const n = this.net; if (!this.netOnline()) return false;
+    const now = msg.seq === n.seq || msg.m === n.seq;   // it was sent in the step the room is still in
+    switch (msg.t) {
+      case 'go': {
+        if (n.role !== 'guest' || !(msg.seq >= (n.seq || 0)) || !['mode', 'lobby', 'stage', 'fight'].includes(msg.at)) return true;
+        const here = { netmode: 'mode', netlobby: 'lobby', netstage: 'stage', fight: 'fight' }[this.scene];
+        if (msg.at === 'stage' || msg.at === 'fight') { n.mode = msg.mode; n.keep = msg.keep; return true; }   // (the vote / the match itself follows)
+        if (msg.seq === n.seq && here === msg.at) { n.mode = msg.mode; return true; }
+        this.netGo(msg); return true;
+      }
+      case 'choice':
+        if (!now || !(msg.k > (n.choiceSeen || 0))) return true;
+        n.choiceSeen = msg.k; n.choices[1 - n.me] = ['rematch', 'change', 'stage'].includes(msg.c) ? msg.c : null;
+        if (n.choices[1 - n.me] && n.sw.theirs) n.sw.theirs = null;
+        this.netResultsUI(); this.netResolveChoices(); return true;
+      case 'sw': if (now) this.netOnSwitch(msg); return true;
+      case 'want': if (now && n.role === 'host' && this.netTraining()) this.netWant(msg.w, 1 - n.me); return true;
+      case 'start': case 'rsnap': return !!(msg.opts && msg.opts.id < (n.seq || 0));   // from a step that is over
+    }
+    return false;
+  },
+
+  // ---------------------------------------------------------------- after a versus match: REMATCH · CHANGE FIGHTER · CHANGE STAGE
+  netAtResults() { return this.netInMatch() && this.resultsShown && !this.netOverlay && this.net.mode !== 'training'; },
+  netChoose(c) {
+    const n = this.net; if (!n.peerOn || !this.netAtResults() || (c && !['rematch', 'change', 'stage'].includes(c)) || n.choices[n.me] === c) return;
+    if (c && n.sw.mine) this.netSwCancel(true);   // another choice takes the place of a pending request
+    n.choices[n.me] = c; this.netSendChoice(); this.netResultsUI(); this.netResolveChoices();
+  },
+  netSendChoice() { const n = this.net; n.client.send({ t: 'choice', m: n.seq, c: n.choices[n.me], k: this.netK() }); },
+  netResolveChoices() {   // host: only when BOTH have chosen. CHANGE FIGHTER beats CHANGE STAGE beats REMATCH
+    const n = this.net, C = n.choices; if (n.role !== 'host' || !n.peerOn || !this.netAtResults() || !C[0] || !C[1]) return;
+    if (C.includes('change')) this.netCommit('lobby', { by: C[n.me] === 'change' ? n.me : 1 - n.me, why: 'change' });
+    else if (C.includes('stage')) this.netOpenStage();
+    else { const o = Object.assign({}, n.session.opts, { id: this.netSeq() }); n.session.start(this.netStartMatch(o), o); }   // same fighters, colours and stage
+  },
+  netResultsUI() { const n = this.net; if (n && this.netInMatch() && this.resultsShown) this.menus.netResultsSync(n); this.netPromptUI(); },
+
+  // ---------------------------------------------------------------- SWITCH TO TRAINING / VERSUS: one asks, the other accepts
+  netSwOpen() { return this.netInMatch() && !this.netOverlay && this.net.peerOn && (this.netTraining() || this.netAtResults()); },
+  netSwTo() { return this.net.mode === 'training' ? 'versus' : 'training'; },
+  netSwSend(op, id) { const n = this.net; n.client.send({ t: 'sw', op, id, to: this.netSwTo(), seq: n.seq }); },
+  netSwAsk() {
+    const n = this.net; if (!this.netSwOpen() || n.sw.mine) return;
+    if (n.sw.theirs) { this.netSwAnswer(true); return; }   // they already asked for the same thing
+    if (n.choices[n.me]) { n.choices[n.me] = null; this.netSendChoice(); }   // asking to switch is not a vote for a rematch
+    n.sw.mine = { id: this.netK() }; this.netSwSend('ask', n.sw.mine.id); this.netSwUI();
+  },
+  netSwCancel(quiet) { const n = this.net; if (!n.sw || !n.sw.mine) return; this.netSwSend('cancel', n.sw.mine.id); n.sw.mine = null; if (!quiet) this.netSwUI(); },
+  netSwAnswer(yes) {
+    const n = this.net, T = n.sw.theirs; if (!T || !this.netSwOpen()) return;
+    if (!yes) { n.sw.theirs = null; this.netSwSend('decline', T.id); this.netSwUI(); return; }
+    if (n.role === 'host') { this.netCommit('lobby', { mode: this.netSwTo(), why: 'switch' }); return; }
+    T.yes = true; this.netSwSend('accept', T.id); this.netSwUI();
+  },
+  netOnSwitch(m) {
+    const n = this.net, S = n.sw; if (!S || m.to !== this.netSwTo()) return;
+    if (m.op === 'ask') {
+      if (!(m.id > (n.swSeen || 0))) return; n.swSeen = m.id;
+      n.choices[1 - n.me] = null; S.theirs = { id: m.id };
+      // both asked at the same moment: the guest answers the host's request with yes; the host waits for exactly that answer — so a
+      // request that was cancelled in between is never taken for an agreement
+      if (S.mine && n.role === 'guest') { S.theirs.yes = true; this.netSwSend('accept', m.id); }
+    }
+    else if (m.op === 'cancel') { n.swSeen = Math.max(n.swSeen || 0, m.id); if (S.theirs && S.theirs.id === m.id) { S.theirs = null; this.padNotice('YOUR OPPONENT CANCELLED THE REQUEST'); } }
+    else if (S.mine && S.mine.id === m.id) {
+      if (m.op === 'accept' && n.role === 'host' && this.netSwOpen()) { this.netCommit('lobby', { mode: this.netSwTo(), why: 'switch' }); return; }
+      if (m.op === 'decline') { S.mine = null; this.padNotice('YOUR OPPONENT DECLINED — STAYING IN ' + String(n.mode).toUpperCase()); }
+    }
+    this.netSwUI();
+  },
+  netSwUI() { this.netResultsUI(); if (this.netMenuOpen && this.netTraining() && !this.mlFrom) this.netMenu(); },
+  // the small request bar during training (the fight goes on behind it; the results screen shows the same request in its own panel)
+  netPromptUI() {
+    const n = this.net, S = n && n.sw, on = !!S && (S.mine || S.theirs) && this.netTraining() && !this.netMenuOpen && !this.netOverlay;
+    let el = document.getElementById('netprompt');
+    if (!on) { if (el) { el.style.display = 'none'; el.dataset.k = ''; } return; }
+    if (!el) {
+      el = document.createElement('div'); el.id = 'netprompt'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Mode switch request'); document.body.appendChild(el);
+      el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); });
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); e.stopPropagation(); if (b) { DW.Sound.play('ui'); this.action(b.dataset.act, {}); } });
+    }
+    const k = [n.seq, S.mine && S.mine.id, S.theirs && S.theirs.id, S.theirs && S.theirs.yes].join('|');
+    if (el.dataset.k !== k) { el.dataset.k = k; el.innerHTML = this.menus.netSwitchHTML(n); }
+    const r = this.canvas.getBoundingClientRect(), L = DW.LAYOUT; el.style.display = 'flex'; el.style.top = Math.round(r.top + (L.arenaTop + 8) * r.height / L.H) + 'px';
+  },
+
+  // ---------------------------------------------------------------- stage voting: a selection both can see, then a confirmed vote
+  netStageTap(act, id) {
+    const n = this.net, P = n && n.stagePick; if (!P || this.scene !== 'netstage' || P.chosen) return;
+    const known = (s) => s === 'random' || DW.STAGES.some(q => q.id === s), me = n.me;
+    if (act === 'netstageundo') { if (!P.votes[me]) return; P.votes[me] = undefined; }
+    else if (P.votes[me]) return;
+    else if (act === 'netstagepick' && known(id)) { if (P.sel[me] === id) P.votes[me] = id; else P.sel[me] = id; }   // tapping your selection again confirms it
+    else if (act === 'netstageok' && (known(id) || P.sel[me])) { if (known(id)) P.sel[me] = id; P.votes[me] = P.sel[me]; }
+    else return;
+    this.netSendStageVote(); this.menus.stageVote(P); this.netResolveStage();
+  },
+
+  // ---------------------------------------------------------------- training
+  // CHANGE FIGHTER / CHANGE STAGE: either player may; the host carries it out for both
+  netWant(w, by) {
+    const n = this.net; if (!this.netTraining() || !n.peerOn || this.netOverlay || (w !== 'change' && w !== 'stage')) return;
+    if (n.role !== 'host') { n.client.send({ t: 'want', w, seq: n.seq }); return; }
+    if (w === 'change') this.netCommit('lobby', { keep: this.match.stage, by: by === undefined ? n.me : by, why: 'change' }); else { this.netKeepTraining(); this.netOpenStage(); }
+  },
+  netTrainReset(v) { if (this.netTraining() && !this.netOverlay) this.net.session.command(DW.NetTraining.code('reset', 0, v)); },
+  netCommand(c) {   // the training toolbar / keys during the fight
+    if (!this.netTraining() || this.netOverlay) return;
+    if (c === 'reset') { const N = DW.NetTraining, r = this.controls.lastRead || {}, K = this.controls, held = (k) => !!(r[k] || K.keymap.p1[k].some(code => K.keys.has(code))); this.netTrainReset((held('left') ? N.LEFT : held('right') ? N.RIGHT : 0) | (held('down') ? N.SWAP : 0)); }
+    else if (['boxes', 'history', 'frames'].includes(c)) this.netView(c);
+  },
+  // what only I see (never part of the match, never sent)
+  netView(k) {
+    const n = this.net; if (!this.netTraining()) return; const V = n.view ||= {};
+    if (k === 'boxes') { const on = !(V.hitboxes && V.hurtboxes); V.hitboxes = V.hurtboxes = on; } else if (['hitboxes', 'hurtboxes', 'history', 'frames', 'damage', 'scaling'].includes(k)) V[k] = !V[k];
+    this.netApplyView();
+  },
+  netApplyView() {
+    const V = this.netTraining() && this.net.view || {}, r = this.renderer;
+    r.showBoxes = false; r.showHitboxes = !!V.hitboxes; r.showHurtboxes = !!V.hurtboxes; r.showHistory = !!V.history; this.controls.localReadout = V;
+  },
+  netMenu() { this.netMenuKey = null; if (this.netTraining()) { this.netMenuKey = this.netTrainKey(); this.menus.netTrainMenu(this.net, this.match); } else this.menus.netPause(); },
+  netTrainKey() { const m = this.match, T = m.training; return JSON.stringify([DW.NetTraining.settings(m), T.net.last, T.eclipse, m.eclipseMastery, T.venomNoExpiry, m.fighters.map(f => f.venom ? f.venom.stacks : 0), this.net.peerOn]); },
+  netTrainTick(ev) {   // once per network tick of an online training match
+    for (const e of ev) if (e.type === 'nettrain' && e.id === 'reset') { this.fx.clear(); if (e.who !== this.net.me) this.padNotice('YOUR OPPONENT RESET THE POSITIONS'); }
+    if (this.netMenuOpen && !this.mlFrom && ++this.netMenuT % 12 === 0 && this.netMenuKey !== this.netTrainKey()) this.netMenu();   // a shared setting changed: the open menu shows it
+  },
+});
+
+</script>
+<script>/* src/ui/netmenus.js */
+// DARK WAR — screens of the online room (Unified Update 15): MODE SELECT, the results panel with both players' choices, the stage vote with
+// both players' markers, the online TRAINING menu and the mode-switch request.
+// Screens the OPPONENT can change while you look at them (results, stage vote) are drawn once and then only updated in place, so their
+// change never swallows your tap, moves the scroll position or redraws the stage previews.
+var DW = (globalThis.DW = globalThis.DW || {});
+
+(() => {
+  const P = DW.Menus.prototype, UP = (s) => String(s || '').toUpperCase();
+  const fname = (f) => UP(DW.identityName(f));
+
+  // ---------------------------------------------------------------- MODE SELECT (the host chooses, both see it)
+  P.netMode = function (n) {
+    const host = n.role === 'host', ready = host && n.peerOn;
+    const card = (id, kanji, title, text) => `<button class="nmode ${host && id === 'versus' ? 'primary' : ''}" data-act="netmode" data-mode="${id}" ${ready ? '' : 'disabled'}><span class="nmk" aria-hidden="true">${kanji}</span><b>${title}</b><small>${text}</small></button>`;
+    this.show(`<div class="hdr"><button class="back" data-act="netleave" aria-label="Leave room">‹</button><h2>GAME MODE${n.code ? ' · ROOM ' + this.esc(n.code) : ''}</h2></div>
+      <div class="scroll"><div class="net-status ${n.peerOn ? 'good' : 'bad'}" role="status">${this.esc(n.peerOn ? (host ? 'Your friend is here. Choose the mode for both of you.' : 'Connected. The host is choosing the mode…') : n.status.text)}</div>
+      ${n.note ? `<p class="desc">${this.esc(n.note)}</p>` : ''}
+      <div class="nmodes">${card('versus', '対戦', 'VERSUS', 'Best of three rounds, then rematch or change fighters')}${card('training', '修行', 'TRAINING', 'Practise together: no timer, no rounds, health comes back')}</div>
+      <p class="desc">You can switch between the two later without leaving the room, when both of you agree.</p></div>`, 'settings opaque net-mode');
+  };
+
+  // ---------------------------------------------------------------- the request to switch modes (bar during training, panel on the results)
+  P.netSwitchHTML = function (n) {
+    const S = n.sw || {}, to = UP(n.mode === 'training' ? 'versus' : 'training');
+    if (S.theirs && !S.theirs.yes) return `<span>YOUR OPPONENT WANTS TO SWITCH TO <b>${to}</b></span><span class="nbtns"><button type="button" class="primary" data-act="netswyes">ACCEPT</button><button type="button" data-act="netswno">DECLINE</button></span>`;
+    if (S.theirs) return `<span>SWITCHING TO <b>${to}</b>…</span>`;
+    if (S.mine) return `<span>YOU ASKED TO SWITCH TO <b>${to}</b> — WAITING FOR AN ANSWER</span><span class="nbtns"><button type="button" data-act="netswcancel">CANCEL REQUEST</button></span>`;
+    return '';
+  };
+
+  // ---------------------------------------------------------------- RESULTS online
+  const CH = { rematch: 'Rematch', change: 'Change fighter', stage: 'Change stage' }, results0 = P.results;
+  P.results = function (r) {
+    if (!r.room) return results0.call(this, r);
+    const show = this.show;   // the classic results screen; only its buttons are replaced
+    this.show = (html, cls) => {
+      const i = html.indexOf('<div class="menu">', html.indexOf('class="stats"')), b = (c, l, k = '') => `<button data-act="netchoose" data-c="${c}" class="nchoice ${k}" aria-pressed="false">${l}</button>`;
+      const panel = `<div class="nready" role="status"><div data-side="me"><b>YOU</b><span></span></div><div data-side="opp"><b>OPPONENT</b><span></span></div></div>
+        <div class="nswitch" hidden><span class="nask"></span><button class="primary" data-act="netswyes">ACCEPT</button><button data-act="netswno">DECLINE</button><button data-act="netswcancel">CANCEL REQUEST</button></div>
+        <div class="menu nmenu">${b('rematch', 'REMATCH', 'primary')}${b('change', 'CHANGE FIGHTER')}${b('stage', 'CHANGE STAGE')}<button data-act="netswitch" class="nchoice">SWITCH TO TRAINING</button><button data-act="netchoose" data-c="" class="nclear">UNDO MY CHOICE</button><button data-act="netleave">LEAVE ROOM</button></div></div></div>`;
+      show.call(this, i < 0 ? html : html.slice(0, i) + panel, cls + ' net-results');
+    };
+    try { results0.call(this, r); } finally { delete this.show; }
+    this.netResultsSync(r.room);
+  };
+  P.netResultsSync = function (n) {
+    const s = this.root.querySelector('.net-results'); if (!s || !n || !n.sw) return;
+    const C = n.choices, S = n.sw, say = (i, asks) => (i !== n.me && !n.peerOn) ? 'Disconnected — waiting for them to come back' : C[i] ? '✓ ' + CH[C[i]] : asks ? 'Asks to switch to Training' : 'Choosing…';
+    for (const [side, i, asks] of [['me', n.me, S.mine], ['opp', 1 - n.me, S.theirs]]) {
+      const el = s.querySelector(`[data-side="${side}"]`), t = say(i, asks), sp = el.lastElementChild; if (sp.textContent !== t) sp.textContent = t; el.classList.toggle('ok', !!C[i] && (i === n.me || n.peerOn));
+    }
+    for (const b of s.querySelectorAll('.nchoice')) { const on = b.dataset.act === 'netswitch' ? !!S.mine : C[n.me] === b.dataset.c; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.disabled = !n.peerOn; }
+    s.querySelector('.nclear').disabled = !C[n.me];
+    const box = s.querySelector('.nswitch'), ask = !!(S.theirs && !S.theirs.yes), txt = ask ? 'Your opponent wants to switch to TRAINING.' : S.theirs ? 'Switching to Training…' : S.mine ? 'You asked to switch to TRAINING. Waiting for an answer…' : '';
+    box.hidden = !txt; const q = box.querySelector('.nask'); if (q.textContent !== txt) q.textContent = txt;
+    box.querySelector('[data-act=netswyes]').hidden = box.querySelector('[data-act=netswno]').hidden = !ask; box.querySelector('[data-act=netswcancel]').hidden = !S.mine || !!S.theirs;
+  };
+
+  // ---------------------------------------------------------------- STAGE VOTE online: selections and confirmed votes of both players
+  const vote0 = P.stageVote;
+  P.stageVote = function (pick) {
+    if (!pick.net || pick.chosen) return vote0.call(this, pick);
+    if (!this.root.querySelector(`.net-vote[data-pick="${pick.id}"]`)) {
+      const show = this.show;
+      this.show = (html, cls) => {
+        html = html.replace(/<h2>[^<]*<\/h2>/, '<h2>選 · CHOOSE A STAGE</h2>').replace(/<div class="vres">[\s\S]*?<\/div>/, '<div class="vres nvres" role="status"><div data-side="me"><i class="vm you">YOU</i><span></span></div><div data-side="opp"><i class="vm opp">OPPONENT</i><span></span></div></div>')
+          .replaceAll('data-act="netstagevote"', 'data-act="netstagepick"').replaceAll('<span class="stn">', '<span class="vmarks" aria-hidden="true"><i class="vm you">YOU</i><i class="vm opp">OPPONENT</i></span><span class="stn">');
+        show.call(this, html + '<div class="row screen-actions nvote"><button class="primary" data-act="netstageok">CONFIRM VOTE</button><button data-act="netstageundo">CHANGE MY VOTE</button></div>', cls + ' net-vote');
+      };
+      try { vote0.call(this, Object.assign({}, pick, { votes: [] })); } finally { delete this.show; }
+      this.root.firstElementChild.dataset.pick = pick.id;
+    }
+    this.netStageSync(pick);
+  };
+  P.netStageSync = function (pick) {
+    const s = this.root.querySelector('.net-vote'), me = pick.me, opp = 1 - me, mine = !!pick.votes[me], n = this.game.net;
+    const nm = (id) => id === 'random' ? 'Random' : DW.stageById(id).name;
+    for (const c of s.querySelectorAll('.stcard')) {
+      const a = pick.sel[me] === c.dataset.stage, b = pick.sel[opp] === c.dataset.stage;
+      c.classList.toggle('v-you', a); c.classList.toggle('v-opp', b); c.classList.toggle('v-you-ok', a && mine); c.classList.toggle('v-opp-ok', b && !!pick.votes[opp]);
+      c.setAttribute('aria-pressed', String(a)); c.disabled = mine;
+      const y = c.querySelector('.vm.you'), o = c.querySelector('.vm.opp'); y.textContent = (a && mine ? '✓ ' : '') + 'YOU'; o.textContent = (b && pick.votes[opp] ? '✓ ' : '') + 'OPPONENT';
+      c.setAttribute('aria-label', nm(c.dataset.stage) + (a ? mine ? ', your confirmed vote' : ', your selection' : '') + (b ? pick.votes[opp] ? ', opponent\'s confirmed vote' : ', opponent\'s selection' : ''));
+    }
+    const say = (i) => i === opp && n && !n.peerOn ? 'disconnected — waiting…' : !pick.sel[i] ? (i === me ? 'tap a stage' : 'has not chosen yet') : nm(pick.sel[i]) + (pick.votes[i] ? ' — READY' : ' — not confirmed yet');
+    for (const [side, i] of [['me', me], ['opp', opp]]) { const el = s.querySelector(`.nvres [data-side="${side}"]`), t = say(i); if (el.lastElementChild.textContent !== t) el.lastElementChild.textContent = t; el.classList.toggle('ok', !!pick.votes[i]); }
+    const ok = s.querySelector('[data-act=netstageok]'), un = s.querySelector('[data-act=netstageundo]'), had = document.activeElement;
+    ok.hidden = mine; ok.disabled = !pick.sel[me]; un.hidden = !mine;
+    if (mine && had && s.contains(had) && (had.disabled || had.hidden)) un.focus({ preventScroll: true });
+  };
+
+  // ---------------------------------------------------------------- TRAINING online: the menu (the fight keeps running)
+  P.netTrainMenu = function (n, m) {
+    const N = DW.NetTraining, T = m.training, host = n.role === 'host', V = n.view || {}, F = m.fighters, on = (b) => b ? 'ON' : 'OFF', lock = host ? '' : 'disabled';
+    const set = (op, who, v, label, active) => `<button data-act="ntset" data-op="${op}" data-who="${who}" data-v="${v}" class="${active ? 'on' : ''}" aria-pressed="${!!active}" ${lock}>${label}</button>`;
+    const who = (i) => `P${i + 1} · ${this.esc(fname(F[i]))}${i === n.me ? ' (YOU)' : ''}`;
+    const at = T.net.last, view = (k, label) => `<button data-act="ntview" data-k="${k}" aria-pressed="${!!V[k]}" class="${V[k] ? 'on' : ''}">${label} · ${on(V[k])}</button>`;
+    const special = F.flatMap((f, i) => {
+      const out = [], id = f.msTrue || f.char.id, E = m.eclipseOptions(i);
+      if (E) { const em = m.eclipseMastery[i] || 0, cap = f.char.eclipseMastery.totalAt;
+        out.push(`<div class="aihplbl">TENRA · P${i + 1}</div>${set('ecInfinite', i, E.infinite ? 0 : 1, 'INFINITE ECLIPSE CANCELS: ' + on(E.infinite), E.infinite)}<div class="row seg">${set('ecMastery', i, Math.max(0, em - 1), 'EM −')}<button disabled>MASTERY ${em} / ${cap}</button>${set('ecMastery', i, Math.min(cap, em + 1), 'EM +')}</div><div class="row seg">${set('ecLock', i, E.locked ? 0 : 1, 'LOCK: ' + on(E.locked), E.locked)}${set('ecMastery', i, 0, 'RESET')}</div>`); }
+      if (f.char.venom) { const k = DW.Venom.stacks(f, m.opponentOf(f), m), hold = DW.Venom.noExpiry(f, m), M = DW.Venom.MAX;
+        out.push(`<div class="aihplbl">AZAMI · P${i + 1} · POISON ${k} / ${M}</div><div class="row seg">${set('venom', i, 0, '0', !k)}${set('venom', i, Math.max(0, k - 1), '−1')}${set('venom', i, Math.min(M, k + 1), '+1')}${set('venom', i, Math.min(M, k + 5), '+5')}${set('venom', i, M, 'MAX', k === M)}</div>${set('venomHold', i, hold ? 0 : 1, 'POISON DECAY: ' + on(!hold), hold)}`); }
+      return out;
+    });
+    const has = (id) => F.some(f => (f.msTrue || f.char.id) === id), si = N.SHARDS.indexOf(T.msCharges);
+    if (has('matriarch')) special.unshift(set('spirits', 0, T.noSpiritCD ? 0 : 1, 'SATOSHI · SPIRIT COOLDOWNS: ' + on(!T.noSpiritCD), T.noSpiritCD));
+    if (has('kasumi')) special.unshift(set('teleports', 0, T.infTeleports ? 0 : 1, 'KASUMI · INFINITE TELEPORTS: ' + on(T.infTeleports), T.infTeleports));
+    if (has('ayakashi')) special.unshift(set('puppets', 0, T.noPuppets ? 0 : 1, 'AYAKASHI · PUPPET: ' + on(!T.noPuppets), T.noPuppets));
+    if (has('mirrorshin')) special.unshift(set('shards', 0, (si + 1) % N.SHARDS.length, 'SHIN · MIRROR SHARDS: ' + (T.msCharges === 'unlimited' ? 'UNLIMITED' : T.msCharges + ' PER RESET'), false));
+    const sw = this.netSwitchHTML(n), off = n.peerOn ? '' : 'disabled';
+    this.show(`<div class="center"><div class="hdr"><button class="back" aria-label="Resume" data-act="netresume">‹</button><h2>ONLINE TRAINING</h2></div>
+      <p class="desc ntnote">The fight keeps running. ${host ? 'You are the host: the shared settings are yours to change.' : 'The host changes the shared settings; you can reset the positions and change fighters.'}</p>
+      ${sw ? `<div class="nswitch ntsw">${sw}</div>` : ''}
+      <div class="training-grid">
+      <div class="training-group"><button class="primary" data-act="netresume">RESUME</button>
+        <h3>POSITION RESET</h3>
+        <div class="row seg">${[[N.LEFT, '⇤ LEFT'], [0, 'CENTER'], [N.RIGHT, 'RIGHT ⇥']].map(([v, l]) => `<button data-act="ntreset" data-v="${v}" ${off}>${l}</button>`).join('')}</div>
+        <button data-act="ntreset" data-v="${at ^ N.SWAP}" ${off}>RESET WITH SIDES SWAPPED<small>same place as the last reset · R / ↺ in the fight: hold a direction</small></button>
+        <h3>ONLY ON YOUR SCREEN</h3>
+        <div class="ntviews">${view('hitboxes', 'HITBOXES')}${view('hurtboxes', 'HURTBOXES')}${view('frames', 'FRAME DATA')}${view('damage', 'DAMAGE')}${view('scaling', 'SCALING')}${view('history', 'INPUTS')}</div></div>
+      <section class="training-group training-health"><h3>SHARED SETTINGS${host ? '' : ' · SET BY THE HOST'}</h3>
+        ${[0, 1].map(i => `<div class="aihp"><div class="aihplbl">SUPER METER · ${who(i)}</div><div class="row seg">${['NORMAL', 'ALWAYS FULL', 'AUTO REFILL'].map((l, v) => set('meter', i, v, l, T.net.meter[i] === N.METER[v])).join('')}</div></div>`).join('')}
+        <div class="aihp"><div class="aihplbl">HEALTH<small>nobody can lose; only a Level 3 plays its finish, then both start again</small></div><div class="row seg">${set('health', 0, 0, 'COMES BACK', T.healthMode !== 'noregen')}${set('health', 0, 1, 'STAYS DOWN UNTIL A RESET', T.healthMode === 'noregen')}</div></div>
+        ${[0, 1].map(i => `<div class="aihp"><div class="aihplbl">AUTOMATIC RECOVERY · ${who(i)}</div><div class="row seg">${set('techRoll', i, (T.net.tech[i] + 1) % DW.DUMMY_TECH_ROLLS.length, 'TECH ROLL: ' + ['OFF', 'QUICK RISE', 'BACK', 'FORWARD', 'RANDOM'][T.net.tech[i]], !!T.net.tech[i])}${set('techThrow', i, T.net.throwTech[i] ? 0 : 1, 'THROW TECH: ' + on(T.net.throwTech[i]), !!T.net.throwTech[i])}</div></div>`).join('')}</section>
+      <div class="training-group"><h3>CHARACTER-SPECIFIC${host ? '' : ' · HOST'}</h3>${special.join('') || '<p class="desc">No character-specific options for these fighters.</p>'}
+        <h3>ROOM ${this.esc(n.code)}</h3>
+        <button data-act="ntwant" data-w="change" ${off}>CHANGE FIGHTER<small>both go to character select, same stage</small></button><button data-act="ntwant" data-w="stage" ${off}>CHANGE STAGE</button>
+        <button data-act="netswitch" ${off || (n.sw.mine || (n.sw.theirs && n.sw.theirs.yes) ? 'disabled' : '')}>SWITCH TO VERSUS<small>your opponent has to accept</small></button>
+        <button data-act="pmovelist">MOVE LIST & COMBOS</button><button data-act="netleave">LEAVE ROOM</button></div>
+      </div></div>`, 'modal training-options net-training');
+  };
+
+  // the character select says which mode it is for, and why the players are back here
+  const lobby0 = P.netLobby;
+  P.netLobby = function (n) {
+    if (n.kind !== 'online') return lobby0.call(this, n);
+    const picker = this.picker;
+    this.picker = (o) => picker.call(this, Object.assign(o, { title: `ONLINE ${n.mode === 'training' ? 'TRAINING' : 'VERSUS'} · YOU ARE P${n.me + 1}`, status: n.peerOn && n.note ? n.note : o.status,
+      details: `<p class="desc">${n.mode === 'training' ? 'Training starts when both players are ready.' : 'Stage voting starts when both players are ready.'}</p>` }));
+    try { lobby0.call(this, n); } finally { delete this.picker; }
+  };
+})();
 
 </script>
 <script>DW.boot();</script>
