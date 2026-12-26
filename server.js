@@ -125,8 +125,20 @@ const server = http.createServer((req, res) => {
     if (!fs.existsSync(f)) { res.writeHead(500); res.end('Game page not built: run  node tools/build.js'); return; }
     res.writeHead(200, Object.assign({ 'Content-Type': 'text/html; charset=utf-8' }, sec)); fs.createReadStream(f).pipe(res); return;
   }
+  if (url.pathname.startsWith('/music/')) { music(req, res, url.pathname.slice(7), sec); return; }   // UU17: the stage songs
   res.writeHead(404, sec); res.end('not found');
 });
+// The stage songs: only plain file names inside public/music (or the music folder beside this one, in the source tree). Phones ask for a piece
+// at a time (Range), so pieces are what they get; a browser may keep what it has heard for a week.
+function music(req, res, name, sec) {
+  if (!/^[a-z0-9-]+\.mp3$/.test(name) || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404, sec); res.end('not found'); return; }
+  const f = [path.join(PUBLIC, 'music', name), path.join(PUBLIC, '..', '..', 'music', name)].find(p => fs.existsSync(p)); if (!f) { res.writeHead(404, sec); res.end('not found'); return; }
+  const size = fs.statSync(f).size, h = Object.assign({}, sec, { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=604800' }), m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  let a = 0, b = size - 1, code = 200;
+  if (m && (m[1] || m[2])) { if (m[1]) { a = +m[1]; if (m[2]) b = Math.min(b, +m[2]); } else a = Math.max(0, size - +m[2]); if (a > b || a >= size) { res.writeHead(416, Object.assign(h, { 'Content-Range': 'bytes */' + size })); res.end(); return; } code = 206; h['Content-Range'] = `bytes ${a}-${b}/${size}`; }
+  h['Content-Length'] = b - a + 1; res.writeHead(code, h); if (req.method === 'HEAD') { res.end(); return; }
+  const s = fs.createReadStream(f, { start: a, end: b }); s.on('error', () => res.destroy()); res.on('close', () => s.destroy()); s.pipe(res);
+}
 
 // ---------------------------------------------------------------- minimal WebSocket (RFC 6455)
 const conns = new Map();   // ip -> count
